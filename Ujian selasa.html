@@ -1,0 +1,3628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>e-Ujian CBT v2.0 // ASAS Kelas X — SMAN 80 Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+  /* =========================================================
+     Y2K CYBER-AQUA & METALLIC CHROME DESIGN SYSTEM
+     ========================================================= */
+  :root {
+    --y2k-sky: #DBEAFE;
+    --y2k-lilac: #EDE9FE;
+    --y2k-pink-soft: #FCE7F3;
+    --y2k-blue: #0066FF;
+    --y2k-blue-deep: #003999;
+    --y2k-aqua: #00C2FF;
+    --y2k-magenta: #FF2A85;
+    --y2k-lime: #84CC16;
+    --y2k-amber: #F59E0B;
+    --ink: #0F172A;
+    --muted: #475569;
+    --surface: rgba(255, 255, 255, 0.94);
+    --font-scale: 16px;
+  }
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(circle at 12% 10%, rgba(0, 194, 255, 0.28) 0%, transparent 38%),
+      radial-gradient(circle at 88% 18%, rgba(255, 42, 133, 0.22) 0%, transparent 40%),
+      radial-gradient(circle at 50% 92%, rgba(132, 204, 22, 0.2) 0%, transparent 45%),
+      linear-gradient(145deg, #DCEBFF 0%, #EAE4FF 48%, #FCE4F4 100%);
+    background-attachment: fixed;
+    line-height: 1.55;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(0, 102, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 102, 255, 0.07) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .app-layer {
+    position: relative;
+    z-index: 1;
+  }
+  /* =========================================================
+     Y2K TOP OS BAR
+     ========================================================= */
+  .y2k-navbar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    background: linear-gradient(180deg, #1E6BFF 0%, #0047CC 52%, #003399 100%);
+    border-bottom: 2px solid #93C5FD;
+    box-shadow:
+      0 4px 16px rgba(0, 40, 130, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    color: #FFFFFF;
+    padding: 10px 14px;
+  }
+  .navbar-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .brand-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    text-shadow: 0 1px 2px rgba(0, 20, 70, 0.5);
+  }
+  .brand-sparkle {
+    color: #A3E635;
+    font-size: 14px;
+  }
+  .brand-tag {
+    background: linear-gradient(180deg, #FFFFFF 0%, #DBEAFE 100%);
+    color: #003999;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #FFFFFF;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+  .brand-sub {
+    font-size: 11px;
+    color: #DBEAFE;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 1px;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .y2k-lcd {
+    background: linear-gradient(180deg, #060B19 0%, #0F172A 100%);
+    border: 1.5px solid #60A5FA;
+    box-shadow:
+      inset 0 2px 5px rgba(0, 0, 0, 0.85),
+      0 1px 0 rgba(255, 255, 255, 0.45);
+    color: #38BDF8;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    padding: 4px 9px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .y2k-lcd.urgent {
+    color: #FF4DA6;
+    border-color: #FF71CE;
+    text-shadow: 0 0 10px rgba(255, 42, 133, 0.9);
+    animation: y2kPulse 1s infinite;
+  }
+  @keyframes y2kPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.04); }
+  }
+  /* =========================================================
+     Y2K GLOSSY AQUA & CHROME BUTTONS
+     ========================================================= */
+  .y2k-btn {
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .y2k-btn::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 4%;
+    right: 4%;
+    height: 46%;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 100%);
+    pointer-events: none;
+  }
+  .y2k-btn:hover:not(:disabled) {
+    filter: brightness(1.04);
+    transform: translateY(-1px);
+  }
+  .y2k-btn:active:not(:disabled) {
+    transform: translateY(2px);
+    filter: brightness(0.97);
+  }
+  .y2k-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .y2k-btn-chrome {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 52%, #CBD5E1 100%);
+    border: 1.5px solid #94A3B8;
+    color: #0F172A;
+    box-shadow:
+      0 3px 8px rgba(15, 23, 42, 0.12),
+      inset 0 1px 0 #FFFFFF;
+  }
+  .y2k-btn-aqua {
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 52%, #0369A1 100%);
+    border: 1.5px solid #0284C7;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 30, 80, 0.45);
+    box-shadow:
+      0 4px 12px rgba(2, 132, 199, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .y2k-btn-lime {
+    background: linear-gradient(180deg, #A3E635 0%, #65A30D 55%, #4D7C0F 100%);
+    border: 1.5px solid #4D7C0F;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(20, 45, 0, 0.5);
+    box-shadow:
+      0 4px 12px rgba(101, 163, 13, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .y2k-btn-pink {
+    background: linear-gradient(180deg, #FF71CE 0%, #FF2A85 52%, #BE185D 100%);
+    border: 1.5px solid #BE185D;
+    color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(90, 0, 40, 0.45);
+    box-shadow:
+      0 4px 12px rgba(255, 42, 133, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .y2k-btn-amber {
+    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 55%, #D97706 100%);
+    border: 1.5px solid #D97706;
+    color: #1E1B00;
+    box-shadow:
+      0 3px 10px rgba(245, 158, 11, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .y2k-btn-amber.active {
+    background: linear-gradient(180deg, #F59E0B 0%, #B45309 100%);
+    color: #FFFFFF;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.35);
+  }
+  .nav-pill-btn {
+    padding: 5px 9px;
+    font-size: 11.5px;
+    border-radius: 9px;
+  }
+  /* =========================================================
+     MAIN SHELL & RETRO Y2K OS WINDOWS
+     ========================================================= */
+  .main-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 16px 12px 98px;
+  }
+  .y2k-window {
+    background: var(--surface);
+    backdrop-filter: blur(12px);
+    border: 2px solid #60A5FA;
+    border-radius: 16px;
+    box-shadow:
+      0 10px 28px rgba(30, 58, 138, 0.14),
+      inset 0 1px 0 #FFFFFF;
+    overflow: hidden;
+    margin-bottom: 14px;
+    animation: y2kPop 0.22s ease-out;
+  }
+  @keyframes y2kPop {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .y2k-titlebar {
+    background: linear-gradient(90deg, #0044CC 0%, #0088FF 58%, #00C2FF 100%);
+    color: #FFFFFF;
+    padding: 8px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1.5px solid #93C5FD;
+  }
+  .y2k-titlebar.pink {
+    background: linear-gradient(90deg, #9D174D 0%, #FF2A85 58%, #FF85C0 100%);
+    border-bottom-color: #FBCFE8;
+  }
+  .y2k-titlebar.chrome {
+    background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 100%);
+    color: #0F172A;
+    border-bottom-color: #94A3B8;
+  }
+  .titlebar-text {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .win-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .win-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+    border: 1px solid #475569;
+    color: #0F172A;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .win-dot.close {
+    background: linear-gradient(180deg, #FF85C0 0%, #FF2A85 100%);
+    color: #FFFFFF;
+    border-color: #831843;
+  }
+  .y2k-window-body {
+    padding: 18px 16px;
+  }
+  /* =========================================================
+     PORTAL BERANDA & PENGATURAN SIMULASI
+     ========================================================= */
+  .hero-banner {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F5F3FF 50%, #FDF2F8 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    position: relative;
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+  .y2k-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    background: linear-gradient(90deg, #FF2A85 0%, #7C3AED 100%);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 6px rgba(255, 42, 133, 0.25);
+  }
+  .portal-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 5px;
+    color: #0F172A;
+    line-height: 1.25;
+  }
+  .portal-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .setting-row {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    border: 1.5px solid #CBD5E1;
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    box-shadow: inset 0 1px 0 #FFFFFF;
+  }
+  .setting-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .setting-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F172A;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .setting-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin: 2px 0 0;
+    line-height: 1.4;
+  }
+  .mode-badge-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    border: 1px solid #0284C7;
+    background: #E0F2FE;
+    color: #0369A1;
+  }
+  .mode-badge-pill.latihan {
+    border-color: #4D7C0F;
+    background: #ECFCCB;
+    color: #3F6212;
+  }
+  .y2k-switch {
+    width: 54px;
+    height: 30px;
+    border-radius: 999px;
+    border: 1.5px solid #94A3B8;
+    background: linear-gradient(180deg, #CBD5E1 0%, #E2E8F0 100%);
+    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.22);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.2s ease;
+  }
+  .y2k-switch[aria-checked="true"] {
+    background: linear-gradient(180deg, #00C2FF 0%, #0066FF 100%);
+    border-color: #0047CC;
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.6),
+      0 0 10px rgba(0, 194, 255, 0.4);
+  }
+  .y2k-switch-thumb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    border: 1.5px solid #64748B;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    position: absolute;
+    top: 2.5px;
+    left: 3px;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .y2k-switch[aria-checked="true"] .y2k-switch-thumb {
+    transform: translateX(23px);
+    border-color: #003999;
+  }
+  .subject-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .subject-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 14px;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.08);
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .subject-card:hover {
+    border-color: #0066FF;
+    transform: translateY(-1px);
+  }
+  .subject-meta {
+    flex: 1;
+    min-width: 0;
+  }
+  .subject-code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0284C7;
+    letter-spacing: 0.4px;
+  }
+  .subject-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin: 2px 0 7px;
+  }
+  .subject-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .spec-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    background: #EFF6FF;
+    border: 1px solid #BFDBFE;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .spec-pill.done {
+    background: #ECFCCB;
+    border-color: #84CC16;
+    color: #365314;
+  }
+  .btn-start-subject {
+    padding: 11px 15px;
+    font-size: 13px;
+    border-radius: 12px;
+    flex-shrink: 0;
+  }
+  /* =========================================================
+     EXAM VIEW: PROGRESS STRIP & QUESTION CARD
+     ========================================================= */
+  .exam-progress-strip {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EFF6FF 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 12px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 102, 255, 0.07);
+  }
+  .progress-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1E3A8A;
+    margin-bottom: 6px;
+  }
+  .y2k-progress-track {
+    height: 10px;
+    background: #E2E8F0;
+    border: 1px solid #94A3B8;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.18);
+  }
+  .y2k-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #00C2FF 0%, #0066FF 55%, #FF2A85 100%);
+    transition: width 0.25s ease;
+  }
+  .soal-toolbar {
+    background: linear-gradient(180deg, #F8FAFC 0%, #E2E8F0 100%);
+    border-bottom: 1.5px solid #CBD5E1;
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .soal-badges {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .soal-no-badge {
+    background: linear-gradient(180deg, #0088FF 0%, #0047CC 100%);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid #93C5FD;
+    box-shadow: 0 2px 5px rgba(0, 71, 204, 0.25);
+  }
+  .jenis-badge {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1E293B;
+    background: #FFFFFF;
+    border: 1px solid #CBD5E1;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+  .butir-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: #6D28D9;
+    background: #F3E8FF;
+    border: 1px solid #D8B4FE;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .font-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .font-btn {
+    border: 1.5px solid #94A3B8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    color: #0F172A;
+    width: 28px;
+    height: 27px;
+    border-radius: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .font-btn.active {
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    border-color: #0369A1;
+    color: #FFFFFF;
+  }
+  .soal-topic-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #0369A1;
+    background: #E0F2FE;
+    border: 1px solid #7DD3FC;
+    padding: 3px 10px;
+    border-radius: 8px;
+    margin-bottom: 6px;
+  }
+  .soal-hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .soal-text {
+    font-size: var(--font-scale);
+    font-weight: 600;
+    color: #0F172A;
+    margin: 0 0 16px;
+    line-height: 1.65;
+    white-space: pre-line;
+  }
+  /* Y2K Collapsible Reading Passage Card */
+  .passage-card {
+    background: linear-gradient(180deg, #F8FAFC 0%, #EFF6FF 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 13px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0, 102, 255, 0.07);
+  }
+  .passage-header {
+    width: 100%;
+    background: linear-gradient(90deg, #DBEAFE 0%, #EDE9FE 60%, #FCE7F3 100%);
+    border: none;
+    border-bottom: 1.5px solid #93C5FD;
+    padding: 10px 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    text-align: left;
+    cursor: pointer;
+  }
+  .passage-header.collapsed {
+    border-bottom-color: transparent;
+  }
+  .passage-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0369A1;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .passage-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #0F172A;
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+  .passage-toggle-pill {
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    border: 1.5px solid #60A5FA;
+    color: #003999;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 8px;
+    flex-shrink: 0;
+  }
+  .passage-body {
+    padding: 13px 14px;
+    font-size: calc(var(--font-scale) - 1.5px);
+    line-height: 1.65;
+    color: #1E293B;
+    background: #FFFFFF;
+    max-height: 270px;
+    overflow-y: auto;
+  }
+  .passage-body p {
+    margin: 0 0 10px;
+    white-space: pre-line;
+  }
+  .passage-body p:last-child {
+    margin-bottom: 0;
+  }
+  .visual-box {
+    background: #F8FAFC;
+    border: 1.5px solid #93C5FD;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+    text-align: center;
+    box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.05);
+  }
+  .visual-box svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+  }
+  .visual-caption {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  /* =========================================================
+     ANSWER OPTIONS (SINGLE & MULTI)
+     ========================================================= */
+  .opsi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .opsi-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 13px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    box-shadow: 0 2px 5px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: all 0.14s ease;
+  }
+  .opsi-row:hover:not(.locked) {
+    border-color: #38BDF8;
+    background: #F0F9FF;
+  }
+  .opsi-row.selected {
+    background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+    border-color: #0284C7;
+    box-shadow: 0 3px 10px rgba(2, 132, 199, 0.18);
+  }
+  .opsi-row.correct {
+    background: linear-gradient(180deg, #ECFCCB 0%, #D9F99D 100%);
+    border-color: #65A30D;
+    box-shadow: 0 3px 10px rgba(101, 163, 13, 0.2);
+  }
+  .opsi-row.wrong {
+    background: linear-gradient(180deg, #FCE7F3 0%, #FBCFE8 100%);
+    border-color: #DB2777;
+    box-shadow: 0 3px 10px rgba(219, 39, 119, 0.18);
+  }
+  .opsi-row.locked {
+    cursor: default;
+  }
+  .opsi-huruf {
+    width: 29px;
+    height: 29px;
+    border-radius: 50%;
+    border: 1.5px solid #94A3B8;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    color: #1E293B;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .opsi-huruf.kotak {
+    border-radius: 8px;
+  }
+  .opsi-row.selected .opsi-huruf {
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    border-color: #0369A1;
+    color: #FFFFFF;
+  }
+  .opsi-row.correct .opsi-huruf {
+    background: linear-gradient(180deg, #84CC16 0%, #4D7C0F 100%);
+    border-color: #365314;
+    color: #FFFFFF;
+  }
+  .opsi-row.wrong .opsi-huruf {
+    background: linear-gradient(180deg, #FF71CE 0%, #DB2777 100%);
+    border-color: #9D174D;
+    color: #FFFFFF;
+  }
+  .opsi-teks {
+    font-size: calc(var(--font-scale) - 0.5px);
+    font-weight: 600;
+    color: #0F172A;
+    flex: 1;
+    line-height: 1.5;
+  }
+  .opsi-status {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  /* =========================================================
+     BENAR / SALAH MATRIX TABLE
+     ========================================================= */
+  .bs-table-wrap {
+    border: 1.5px solid #93C5FD;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .bs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: calc(var(--font-scale) - 1px);
+    background: #FFFFFF;
+  }
+  .bs-table th {
+    background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+    color: #1E3A8A;
+    font-weight: 800;
+    padding: 10px 11px;
+    border-bottom: 1.5px solid #93C5FD;
+    border-right: 1px solid #BFDBFE;
+    text-align: left;
+  }
+  .bs-table th.center,
+  .bs-table td.center {
+    text-align: center;
+    width: 68px;
+  }
+  .bs-table td {
+    padding: 10px 11px;
+    border-bottom: 1px solid #E2E8F0;
+    border-right: 1px solid #E2E8F0;
+    vertical-align: middle;
+    font-weight: 500;
+  }
+  .bs-table tr:last-child td {
+    border-bottom: none;
+  }
+  .radio-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid #94A3B8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    transition: all 0.12s ease;
+  }
+  .radio-dot.checked {
+    border-color: #0284C7;
+    background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    box-shadow: 0 0 8px rgba(2, 132, 199, 0.35);
+  }
+  .radio-dot.checked::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #FFFFFF;
+  }
+  .bs-kunci-info {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+  /* =========================================================
+     PEMBAHASAN BOX (MODE LATIHAN & REVIEW)
+     ========================================================= */
+  .pembahasan-box {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #F0F9FF 0%, #F5F3FF 100%);
+    border: 1.5px solid #38BDF8;
+    border-left: 5px solid #0066FF;
+    border-radius: 12px;
+    padding: 13px 14px;
+  }
+  .pembahasan-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    padding-bottom: 6px;
+    border-bottom: 1px dashed #93C5FD;
+  }
+  .pembahasan-text {
+    margin: 0;
+    font-size: 13.5px;
+    color: #1E293B;
+    line-height: 1.6;
+  }
+  /* =========================================================
+     STICKY BOTTOM 3-BUTTON CBT BAR (MOBILE)
+     ========================================================= */
+  .bottom-cbt {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(248, 250, 252, 0.92);
+    backdrop-filter: blur(12px);
+    border-top: 2px solid #93C5FD;
+    padding: 10px 12px;
+    z-index: 45;
+    box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+  }
+  .bottom-cbt-inner {
+    max-width: 680px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  .cbt-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  /* =========================================================
+     Y2K MODALS (PETA SOAL, KONFIRMASI, WAKTU HABIS, GANTI MAPEL)
+     ========================================================= */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+    z-index: 80;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open {
+    display: flex;
+  }
+  .modal-window {
+    background: #FFFFFF;
+    border: 2px solid #60A5FA;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: 0 18px 40px rgba(0, 25, 90, 0.35);
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: y2kPop 0.2s ease-out;
+  }
+  .modal-body {
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .legend-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+    background: #F8FAFC;
+    padding: 8px 10px;
+    border-radius: 10px;
+    border: 1px solid #E2E8F0;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .legend-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    border: 1.5px solid #94A3B8;
+  }
+  .matrix-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .matrix-cell {
+    position: relative;
+    height: 42px;
+    border: 1.5px solid #CBD5E1;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F1F5F9 100%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0F172A;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .matrix-cell.current {
+    outline: 2.5px solid #FF2A85;
+    outline-offset: 1px;
+  }
+  .matrix-cell.answered {
+    background: linear-gradient(180deg, #E0F2FE 0%, #BAE6FD 100%);
+    border-color: #0284C7;
+    color: #0369A1;
+  }
+  .matrix-cell.ragu {
+    background: linear-gradient(180deg, #FEF3C7 0%, #FDE68A 100%);
+    border-color: #F59E0B;
+    color: #92400E;
+  }
+  .cell-ans-tag {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #0047CC;
+    color: #FFFFFF;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 1px 4px;
+    border-radius: 5px;
+    line-height: 1.2;
+    border: 1px solid #FFFFFF;
+  }
+  /* =========================================================
+     RESULT SCREEN & TOPIC BREAKDOWN
+     ========================================================= */
+  .result-hero {
+    background: linear-gradient(135deg, #EFF6FF 0%, #F3E8FF 50%, #FCE7F3 100%);
+    border: 1.5px solid #93C5FD;
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .nilai-lcd {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 48px;
+    font-weight: 800;
+    line-height: 1.05;
+    margin: 8px 0;
+    padding: 8px 22px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #060B19 0%, #0F172A 100%);
+    color: #38BDF8;
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+    border: 2px solid #60A5FA;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.85);
+  }
+  .predicate-pill {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid #60A5FA;
+    color: #003999;
+    margin-bottom: 14px;
+  }
+  .stats-4-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    text-align: left;
+    margin-bottom: 16px;
+  }
+  @media (min-width: 480px) {
+    .stats-4-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  .stat-box {
+    border-radius: 11px;
+    padding: 9px 11px;
+    border: 1.5px solid #CBD5E1;
+    background: #FFFFFF;
+  }
+  .stat-box.green { background: #ECFCCB; border-color: #84CC16; }
+  .stat-box.pink { background: #FCE7F3; border-color: #F472B6; }
+  .stat-box.cyan { background: #E0F2FE; border-color: #38BDF8; }
+  .stat-lbl {
+    font-size: 10.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #334155;
+  }
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 17px;
+    font-weight: 800;
+    color: #0F172A;
+    margin-top: 2px;
+  }
+  .result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .rekap-row {
+    margin-bottom: 12px;
+  }
+  .rekap-row:last-child {
+    margin-bottom: 0;
+  }
+  .rekap-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    gap: 8px;
+  }
+  .rekap-track {
+    height: 9px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    border: 1px solid #CBD5E1;
+  }
+  .rekap-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  /* =========================================================
+     RESPONSIVE LAPTOP & DESKTOP WORKSTATION (>= 960PX)
+     ========================================================= */
+  .desktop-only {
+    display: none;
+  }
+  .kbd-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    border: 1px solid #94A3B8;
+    box-shadow: 0 1px 0 #64748B;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0F172A;
+  }
+  .kbd-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    background: #F8FAFC;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    padding: 8px 10px;
+  }
+  .kbd-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sidebar-stats-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+    text-align: center;
+  }
+  .sb-stat {
+    border-radius: 9px;
+    padding: 6px 4px;
+    border: 1.5px solid #CBD5E1;
+    background: #F8FAFC;
+  }
+  .sb-stat.ans { background: #E0F2FE; border-color: #38BDF8; color: #0369A1; }
+  .sb-stat.ragu { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+  .sb-stat-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .sb-stat-lbl {
+    font-size: 10px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  @media (min-width: 960px) {
+    .mobile-only {
+      display: none !important;
+    }
+    .desktop-only {
+      display: block;
+    }
+    .navbar-inner,
+    .main-wrap {
+      max-width: 1220px;
+    }
+    .main-wrap {
+      padding: 20px 20px 44px;
+    }
+    .portal-desktop-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .exam-desktop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
+      align-items: start;
+    }
+    .exam-sidebar-sticky {
+      position: sticky;
+      top: 68px;
+    }
+    .soal-split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .soal-split-grid .passage-card {
+      margin-bottom: 0;
+      position: sticky;
+      top: 12px;
+    }
+    .soal-split-grid .passage-body {
+      max-height: 530px;
+    }
+    .bottom-cbt {
+      display: none !important;
+    }
+    .inline-cbt-bar {
+      margin-top: 14px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #93C5FD;
+      border-radius: 14px;
+      padding: 11px 14px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+      box-shadow: 0 6px 18px rgba(30, 58, 138, 0.1);
+    }
+    .result-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+  }
+  .hidden {
+    display: none !important;
+  }
+  </style>
+</head>
+<body>
+  <div class="app-layer">
+  <!-- Top Bar Y2K OS -->
+  <header class="y2k-navbar">
+    <div class="navbar-inner">
+    <div class="brand">
+      <div class="brand-title">
+      <span class="brand-sparkle">✦</span>
+      <span>e-Ujian.exe</span>
+      <span class="brand-tag">SMAN 80 JKT</span>
+      </div>
+      <span class="brand-sub" id="navSubtitle">Portal ASAS Kelas X • Cyber CBT System</span>
+    </div>
+    <div class="nav-right hidden" id="navRightControls">
+      <button class="y2k-btn y2k-btn-chrome nav-pill-btn" onclick="openSwitchModal()">Ganti Mapel</button>
+      <div class="y2k-lcd" id="timerDisplay">90:00</div>
+      <button class="y2k-btn y2k-btn-amber nav-pill-btn mobile-only" onclick="openNavModal()">
+      Peta (<span id="miniCount">0</span>/<span id="miniTotal">30</span>)
+      </button>
+    </div>
+    </div>
+  </header>
+  <!-- Konten Utama -->
+  <main class="main-wrap">
+    <div id="portalView"></div>
+    <div id="examView" class="hidden"></div>
+    <div id="resultView" class="hidden"></div>
+  </main>
+  <!-- Navigasi Bawah 3 Tombol (Mobile) -->
+  <footer class="bottom-cbt hidden" id="bottomBar">
+    <div class="bottom-cbt-inner">
+    <button class="y2k-btn y2k-btn-chrome cbt-btn" id="btnPrev" onclick="prevQuestion()">‹ Sebelumnya</button>
+    <button class="y2k-btn y2k-btn-amber cbt-btn" id="btnRagu" onclick="toggleRagu()">
+      <span id="raguIcon">⚑</span> Ragu-ragu
+    </button>
+    <button class="y2k-btn y2k-btn-aqua cbt-btn" id="btnNext" onclick="nextQuestion()">Berikutnya ›</button>
+    </div>
+  </footer>
+  <!-- Modal 1: Peta Navigasi Soal (Mobile) -->
+  <div class="modal-backdrop" id="navModal" onclick="if(event.target===this) closeNavModal()">
+    <div class="modal-window">
+    <div class="y2k-titlebar">
+      <span class="titlebar-text">◈ <span id="navModalTitle">PETA NAVIGASI SOAL</span></span>
+      <div class="win-dots">
+      <span class="win-dot">_</span>
+      <button class="win-dot close" style="cursor:pointer;" onclick="closeNavModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="legend-row">
+      <div class="legend-item"><span class="legend-dot" style="background:#fff;"></span> Belum dijawab</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#BAE6FD; border-color:#0284C7;"></span> Dijawab</div>
+      <div class="legend-item"><span class="legend-dot" style="background:#FDE68A; border-color:#F59E0B;"></span> Ragu-ragu</div>
+      </div>
+      <div class="matrix-grid" id="matrixGrid"></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button class="y2k-btn y2k-btn-chrome cbt-btn" onclick="closeNavModal()">Lanjut Mengerjakan</button>
+      <button class="y2k-btn y2k-btn-lime cbt-btn" onclick="closeNavModal(); openConfirmModal();">Selesai Ujian ✓</button>
+      </div>
+    </div>
+    </div>
+  </div>
+  <!-- Modal 2: Konfirmasi Pengumpulan -->
+  <div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-window">
+    <div class="y2k-titlebar">
+      <span class="titlebar-text">✦ KONFIRMASI PENGUMPULAN</span>
+      <div class="win-dots">
+      <button class="win-dot close" style="cursor:pointer;" onclick="closeConfirmModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div style="background:#F8FAFC; border:1.5px solid #CBD5E1; border-radius:12px; padding:12px; font-size:13.5px; margin-bottom:12px;" id="confirmSummary"></div>
+      <p style="font-size:12.5px; color:var(--muted); margin:0 0 16px;">
+      Setelah dikumpulkan, jawaban akan dikunci otomatis dan skor beserta pembahasan lengkap langsung ditampilkan.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+      <button class="y2k-btn y2k-btn-chrome cbt-btn" onclick="closeConfirmModal()">Cek Soal Lagi</button>
+      <button class="y2k-btn y2k-btn-lime cbt-btn" onclick="closeConfirmModal(); finishExam();">Ya, Lihat Nilai</button>
+      </div>
+    </div>
+    </div>
+  </div>
+  <!-- Modal 3: Waktu Ujian Habis -->
+  <div class="modal-backdrop" id="timeUpModal">
+    <div class="modal-window" style="max-width:400px;">
+    <div class="y2k-titlebar pink">
+      <span class="titlebar-text">⏰ SYSTEM ALERT // TIME_UP</span>
+    </div>
+    <div class="modal-body" style="text-align:center;">
+      <div style="font-size:38px; margin-bottom:6px;">⏰</div>
+      <h3 style="margin:0 0 6px; font-size:18px; font-weight:800;">Waktu Ujian Telah Habis!</h3>
+      <p style="font-size:13px; color:var(--muted); margin:0 0 16px;">
+      Batas waktu ujian telah berakhir. Jawaban Anda telah dikunci dan dinilai otomatis oleh sistem e-Ujian.
+      </p>
+      <button class="y2k-btn y2k-btn-aqua cbt-btn" style="width:100%;" onclick="acknowledgeTimeUp()">
+      LIHAT SKOR & PEMBAHASAN ➤
+      </button>
+    </div>
+    </div>
+  </div>
+  <!-- Modal 4: Ganti Mata Pelajaran -->
+  <div class="modal-backdrop" id="switchModal" onclick="if(event.target===this) closeSwitchModal()">
+    <div class="modal-window">
+    <div class="y2k-titlebar chrome">
+      <span class="titlebar-text">◈ KEMBALI KE PORTAL MAPEL?</span>
+      <div class="win-dots">
+      <button class="win-dot close" style="cursor:pointer;" onclick="closeSwitchModal()">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:13.5px; margin:0 0 16px; color:var(--ink);">
+      Anda akan kembali ke halaman pemilihan mata pelajaran (Seni Musik / Fisika / Bahasa Inggris). Progres ujian saat ini akan direset jika memulai sesi baru.
+      </p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:9px;">
+      <button class="y2k-btn y2k-btn-chrome cbt-btn" onclick="closeSwitchModal()">Lanjut Mengerjakan</button>
+      <button class="y2k-btn y2k-btn-pink cbt-btn" onclick="closeSwitchModal(); backToPortal();">Pilih Mapel Lain</button>
+      </div>
+    </div>
+    </div>
+  </div>
+  </div>
+  <script>
+  const SVGS = {
+    ledgerC4: `
+    <svg viewBox="0 0 360 130" width="360" height="130" xmlns="http://www.w3.org/2000/svg">
+      <line x1="30" y1="26" x2="330" y2="26" stroke="#334155" stroke-width="1.8"/>
+      <line x1="30" y1="42" x2="330" y2="42" stroke="#334155" stroke-width="1.8"/>
+      <line x1="30" y1="58" x2="330" y2="58" stroke="#334155" stroke-width="1.8"/>
+      <line x1="30" y1="74" x2="330" y2="74" stroke="#334155" stroke-width="1.8"/>
+      <line x1="30" y1="90" x2="330" y2="90" stroke="#334155" stroke-width="1.8"/>
+      <text x="42" y="84" font-size="72" font-family="serif" fill="#0F172A">𝄞</text>
+      <line x1="175" y1="106" x2="225" y2="106" stroke="#DC2626" stroke-width="2.5"/>
+      <ellipse cx="200" cy="106" rx="10" ry="7.2" fill="#0F172A" transform="rotate(-15 200 106)"/>
+      <line x1="209" y1="104" x2="209" y2="56" stroke="#0F172A" stroke-width="2.2"/>
+      <text x="234" y="110" font-size="11.5" font-weight="600" fill="#DC2626">Garis bantu ke-1</text>
+    </svg>`,
+    gambangKromong: `
+    <svg viewBox="0 0 380 135" width="380" height="135" xmlns="http://www.w3.org/2000/svg">
+      <rect x="25" y="62" width="130" height="40" rx="5" fill="#D97706" stroke="#334155" stroke-width="1.8"/>
+      <rect x="33" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="50" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="67" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="84" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="101" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="118" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <rect x="135" y="52" width="12" height="12" rx="2" fill="#FDE68A" stroke="#334155" stroke-width="1.4"/>
+      <text x="90" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Bilah Kayu & Pencon</text>
+      <text x="188" y="84" text-anchor="middle" font-size="22" font-weight="700" fill="#1D4ED8">+</text>
+      <line x1="275" y1="20" x2="275" y2="90" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="275" cy="90" r="16" fill="#B45309" stroke="#334155" stroke-width="1.8"/>
+      <line x1="242" y1="74" x2="315" y2="68" stroke="#334155" stroke-width="1.8"/>
+      <text x="280" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Alat Gesek Tionghoa (2 Dawai)</text>
+    </svg>`,
+    tanjidor: `
+    <svg viewBox="0 0 380 130" width="380" height="130" xmlns="http://www.w3.org/2000/svg">
+      <path d="M45 60 L125 60 L155 41 L155 79 L125 60" fill="#FACC15" stroke="#334155" stroke-width="1.8"/>
+      <rect x="75" y="50" width="24" height="10" rx="2" fill="#EAB308" stroke="#334155" stroke-width="1.6"/>
+      <text x="98" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Alat Tiup Logam (Brass)</text>
+      <rect x="215" y="38" width="75" height="48" rx="6" fill="#EF4444" stroke="#334155" stroke-width="1.8"/>
+      <ellipse cx="215" cy="62" rx="8" ry="24" fill="#FEF3C7" stroke="#334155" stroke-width="1.6"/>
+      <ellipse cx="290" cy="62" rx="8" ry="24" fill="#FEF3C7" stroke="#334155" stroke-width="1.6"/>
+      <line x1="220" y1="40" x2="245" y2="84" stroke="#334155" stroke-width="1.6"/>
+      <line x1="245" y1="84" x2="270" y2="40" stroke="#334155" stroke-width="1.6"/>
+      <line x1="270" y1="40" x2="288" y2="84" stroke="#334155" stroke-width="1.6"/>
+      <text x="253" y="108" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Tambur & Simbal Arak-arakan</text>
+    </svg>`,
+    tehyan: `
+    <svg viewBox="0 0 320 145" width="320" height="145" xmlns="http://www.w3.org/2000/svg">
+      <rect x="156" y="14" width="8" height="90" rx="3" fill="#78350F" stroke="#334155" stroke-width="1.6"/>
+      <rect x="139" y="22" width="19" height="5" rx="2" fill="#334155"/>
+      <rect x="139" y="34" width="19" height="5" rx="2" fill="#334155"/>
+      <rect x="138" y="92" width="44" height="32" rx="8" fill="#B45309" stroke="#334155" stroke-width="1.8"/>
+      <line x1="158" y1="24" x2="158" y2="108" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="162" y1="36" x2="162" y2="108" stroke="#CBD5E1" stroke-width="1.2"/>
+      <line x1="95" y1="84" x2="225" y2="78" stroke="#334155" stroke-width="2.2"/>
+      <line x1="98" y1="88" x2="222" y2="82" stroke="#94A3B8" stroke-width="1.4"/>
+      <text x="160" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Instrumen Gesek Khas Betawi (2 Dawai)</text>
+    </svg>`,
+    notesFGAB: `
+    <svg viewBox="0 0 360 125" width="360" height="125" xmlns="http://www.w3.org/2000/svg">
+      <line x1="25" y1="26" x2="335" y2="26" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="42" x2="335" y2="42" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="58" x2="335" y2="58" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="74" x2="335" y2="74" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="90" x2="335" y2="90" stroke="#334155" stroke-width="1.8"/>
+      <text x="34" y="84" font-size="72" font-family="serif" fill="#0F172A">𝄞</text>
+      <ellipse cx="120" cy="82" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 120 82)"/>
+      <line x1="129" y1="80" x2="129" y2="36" stroke="#0F172A" stroke-width="2"/>
+      <text x="120" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">(1)</text>
+      <ellipse cx="175" cy="74" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 175 74)"/>
+      <line x1="184" y1="72" x2="184" y2="30" stroke="#0F172A" stroke-width="2"/>
+      <text x="175" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">(2)</text>
+      <ellipse cx="230" cy="66" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 230 66)"/>
+      <line x1="239" y1="64" x2="239" y2="22" stroke="#0F172A" stroke-width="2"/>
+      <text x="230" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">(3)</text>
+      <ellipse cx="285" cy="58" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 285 58)"/>
+      <line x1="276" y1="60" x2="276" y2="100" stroke="#0F172A" stroke-width="2"/>
+      <text x="285" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">(4)</text>
+    </svg>`,
+    symbolTrebleClef: `
+    <svg viewBox="0 0 320 125" width="320" height="125" xmlns="http://www.w3.org/2000/svg">
+      <line x1="35" y1="26" x2="285" y2="26" stroke="#334155" stroke-width="1.8"/>
+      <line x1="35" y1="42" x2="285" y2="42" stroke="#334155" stroke-width="1.8"/>
+      <line x1="35" y1="58" x2="285" y2="58" stroke="#334155" stroke-width="1.8"/>
+      <line x1="35" y1="74" x2="285" y2="74" stroke="#DC2626" stroke-width="2.2"/>
+      <line x1="35" y1="90" x2="285" y2="90" stroke="#334155" stroke-width="1.8"/>
+      <text x="122" y="88" font-size="84" font-family="serif" fill="#0F172A">𝄞</text>
+      <circle cx="148" cy="74" r="14" fill="none" stroke="#DC2626" stroke-width="2" stroke-dasharray="4,2"/>
+      <text x="225" y="78" font-size="11" font-weight="600" fill="#DC2626">Melingkari garis ke-2</text>
+    </svg>`,
+    notesLinesEGBD: `
+    <svg viewBox="0 0 360 125" width="360" height="125" xmlns="http://www.w3.org/2000/svg">
+      <line x1="25" y1="26" x2="335" y2="26" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="42" x2="335" y2="42" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="58" x2="335" y2="58" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="74" x2="335" y2="74" stroke="#334155" stroke-width="1.8"/>
+      <line x1="25" y1="90" x2="335" y2="90" stroke="#334155" stroke-width="1.8"/>
+      <text x="34" y="84" font-size="72" font-family="serif" fill="#0F172A">𝄞</text>
+      <ellipse cx="120" cy="90" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 120 90)"/>
+      <line x1="129" y1="88" x2="129" y2="44" stroke="#0F172A" stroke-width="2"/>
+      <text x="120" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">Not 1</text>
+      <ellipse cx="175" cy="74" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 175 74)"/>
+      <line x1="184" y1="72" x2="184" y2="30" stroke="#0F172A" stroke-width="2"/>
+      <text x="175" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">Not 2</text>
+      <ellipse cx="230" cy="58" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 230 58)"/>
+      <line x1="221" y1="60" x2="221" y2="100" stroke="#0F172A" stroke-width="2"/>
+      <text x="230" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">Not 3</text>
+      <ellipse cx="285" cy="42" rx="9.5" ry="7" fill="#0F172A" transform="rotate(-15 285 42)"/>
+      <line x1="276" y1="44" x2="276" y2="86" stroke="#0F172A" stroke-width="2"/>
+      <text x="285" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1D4ED8">Not 4</text>
+    </svg>`,
+    sasando: `
+    <svg viewBox="0 0 320 145" width="320" height="145" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 108 C90 42, 230 42, 220 108 Q160 123 100 108 Z" fill="#FDE047" stroke="#334155" stroke-width="1.8"/>
+      <rect x="148" y="20" width="24" height="102" rx="6" fill="#A16207" stroke="#334155" stroke-width="1.8"/>
+      <line x1="142" y1="30" x2="142" y2="112" stroke="#334155" stroke-width="1.3"/>
+      <line x1="136" y1="38" x2="136" y2="108" stroke="#334155" stroke-width="1.3"/>
+      <line x1="178" y1="30" x2="178" y2="112" stroke="#334155" stroke-width="1.3"/>
+      <line x1="184" y1="38" x2="184" y2="108" stroke="#334155" stroke-width="1.3"/>
+      <text x="160" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Tabung Bambu Berdawai & Resonator Daun Lontar</text>
+    </svg>`,
+    saron: `
+    <svg viewBox="0 0 360 130" width="360" height="130" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="40,74 320,74 300,105 60,105" fill="#9A3412" stroke="#334155" stroke-width="1.8"/>
+      <rect x="58" y="60" width="30" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="93" y="60" width="29" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="127" y="60" width="28" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="160" y="60" width="27" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="192" y="60" width="26" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="223" y="60" width="25" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <rect x="253" y="60" width="24" height="11" rx="2" fill="#FACC15" stroke="#334155" stroke-width="1.5"/>
+      <line x1="230" y1="22" x2="295" y2="48" stroke="#78350F" stroke-width="4.5" stroke-linecap="round"/>
+      <rect x="220" y="16" width="18" height="11" rx="3" fill="#D97706" stroke="#334155" stroke-width="1.5"/>
+      <text x="180" y="122" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Bilah Logam Perunggu di Atas Rancakan Kayu</text>
+    </svg>`,
+    bonang: `
+    <svg viewBox="0 0 360 135" width="360" height="135" xmlns="http://www.w3.org/2000/svg">
+      <rect x="35" y="68" width="290" height="40" rx="5" fill="#7C2D12" stroke="#334155" stroke-width="1.8"/>
+      <g fill="#FBBF24" stroke="#334155" stroke-width="1.6">
+      <ellipse cx="75" cy="66" rx="21" ry="10.5"/>
+      <circle cx="75" cy="59" r="5.5"/>
+      <ellipse cx="128" cy="66" rx="21" ry="10.5"/>
+      <circle cx="128" cy="59" r="5.5"/>
+      <ellipse cx="180" cy="66" rx="21" ry="10.5"/>
+      <circle cx="180" cy="59" r="5.5"/>
+      <ellipse cx="232" cy="66" rx="21" ry="10.5"/>
+      <circle cx="232" cy="59" r="5.5"/>
+      <ellipse cx="285" cy="66" rx="21" ry="10.5"/>
+      <circle cx="285" cy="59" r="5.5"/>
+      </g>
+      <text x="180" y="126" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Deretan Gong Kecil Berpencon dalam Rancakan</text>
+    </svg>`
+  };
+  const ENGLISH_PASSAGES = {
+  "P1":{"id":"P1","topic":"Procedure Text","title":"How to Make Homemade Compost from Kitchen Waste","paragraphs":["Materials:\n• A large plastic bin with small air holes\n• Dry leaves or shredded cardboard (brown materials)\n• Fruit peels, vegetable scraps, and coffee grounds (green materials)\n• A small amount of garden soil and water","Steps:\n1. Place the bin in a shaded outdoor spot with good drainage.\n2. Spread a 10-centimeter layer of dry leaves at the bottom of the bin.\n3. Add a layer of chopped fruit and vegetable scraps on top of the dry leaves.\n4. Sprinkle a handful of garden soil over the scraps to introduce helpful microbes.\n5. Spray lightly with water until the mixture feels like a damp sponge, not soaking wet.\n6. Stir the pile once a week with a garden fork to provide oxygen and speed up decomposition."]},
+  "P2":{"id":"P2","topic":"Procedure Text","title":"How to Set Up Two-Factor Authentication (2FA) on Your Email Account","paragraphs":["Two-factor authentication adds an extra layer of security to your email account so hackers cannot access it with a password alone.","Instructions:\nFirst, sign in to your email account and open the 'Security' tab in your account settings.\nSecond, locate the 'Two-Factor Authentication' option and click 'Get Started'.\nNext, enter your current password to verify your identity.\nThen, choose your preferred verification method, such as an authenticator app or SMS code.\nAfter that, enter the six-digit code sent to your phone to confirm the connection.\nFinally, download and store your backup recovery codes in a safe offline place in case you lose your phone."]},
+  "D1":{"id":"D1","topic":"Descriptive Text","title":"Tanjung Puting National Park","paragraphs":["Tanjung Puting National Park is a world-famous conservation area located in Central Kalimantan, Indonesia. Covering more than 400,000 hectares of tropical rainforest, peat swamp forest, and mangrove ecosystems, the park serves as the largest protected habitat for wild Bornean orangutans.","Visitors usually explore the park aboard a traditional wooden riverboat called a 'klotok', which glides slowly along the tea-colored Sekonyer River. Along the riverbanks, lush green trees tower above the water, and travelers frequently spot proboscis monkeys, hornbills, and macaques swinging through the canopy. At feeding stations such as Camp Leakey, rehabilitated orangutans emerge gracefully from the dense foliage, offering visitors an unforgettable close-up view of these intelligent primates."]},
+  "D2":{"id":"D2","topic":"Descriptive Text","title":"Coach Raka, Our School Basketball Trainer","paragraphs":["Coach Raka has been training our school basketball team for five years, and every player deeply respects him. He is a tall, athletic man in his early thirties with short curly hair, a sharp jawline, and an energetic posture that commands attention on the court.","During practice sessions, Coach Raka is disciplined yet encouraging. Instead of shouting when a player misses a shot, he calmly demonstrates the proper footwork and explains how to improve balance. Off the court, he is approachable and humorous, often sharing inspiring stories about teamwork and perseverance while we rest on the bleachers."]},
+  "R1":{"id":"R1","topic":"Recount Text","title":"Our Unforgettable Science Fair Victory","paragraphs":["Last month, my classmates Dina, Farhan, and I represented our school at the Regional Youth Science Fair in Bandung. We had spent three months building a low-cost water filtration prototype using coconut shell charcoal and sand.","On the morning of the exhibition, we arrived early at the auditorium and set up our display booth. While the judges were walking around the hall, our water pump suddenly stopped working due to a loose wire. At first, we panicked, but Farhan quickly grabbed a screwdriver and reconnected the circuit just two minutes before the judges reached our table. During the presentation, our filter successfully turned muddy river water into crystal-clear water.","When the committee announced our team as the first-place winner that afternoon, we cheered with joy. That experience taught us that staying calm under pressure is just as important as thorough preparation."]},
+  "R2":{"id":"R2","topic":"Recount Text","title":"Getting Lost on Mount Papandayan","paragraphs":["Two years ago, my cousin and I joined a weekend hiking trip to Mount Papandayan in Garut, West Java. The weather was crisp and sunny when we started climbing from the basecamp at 7:00 a.m.","Around noon, thick fog suddenly rolled in while we were descending from the Edelweiss meadow. Because visibility dropped to just a few meters, we accidentally took a narrow trail that led away from the main route. Realizing we were off track, we stopped immediately instead of walking blindly, checked our offline map, and blew our emergency whistles every few minutes. Twenty minutes later, a local park ranger heard our whistles and guided us safely back to the main post.","Although the incident startled us, we felt deeply grateful and learned never to hike without a whistle and an offline map."]},
+  "N1":{"id":"N1","topic":"Narrative Text","title":"The Legend of Telaga Warna","paragraphs":["Long ago, a wise king named Prabu Suwartalaya ruled the Kingdom of Kutatanggeuhan in West Java. Although the kingdom was prosperous, the king and queen felt sorrowful because they had no children. After years of praying in the forest, the queen finally gave birth to a beautiful baby girl named Princess Gilang Rukmini.","Because the royal couple spoiled her endlessly, the princess grew up into a selfish and rude teenager. On her seventeenth birthday, the people of Kutatanggeuhan collected gold and precious gems to craft a magnificent, colorful necklace as a gift for her. However, when the king presented the necklace before the crowd, Princess Gilang Rukmini yelled, \"I hate it! It looks ugly!\" and threw the necklace to the ground, scattering the jewels everywhere.","Seeing her daughter's cruelty, the queen wept uncontrollably, and the citizens cried in heartbreak. Suddenly, a spring of water burst from the ground where the jewels had fallen. The water rose rapidly, flooding the entire palace and forming a shimmering lake that reflected the vibrant colors of the scattered gems—known today as Telaga Warna."]},
+  "N2":{"id":"N2","topic":"Narrative Text","title":"The Heron and the Fish","paragraphs":["One sunny morning, a tall heron strolled slowly along the bank of a crystal-clear river, searching for breakfast. Beneath the surface, hundreds of plump trout and silver carp swam lazily past his long legs. However, the proud heron turned his beak away from them, muttering that ordinary river fish were far too small for a bird of his noble stature.","As the morning wore on, the sun climbed higher and the water grew warm. Sensing the heat, the larger trout and carp swam down into the deep, cool parts of the river, leaving the shallow water completely empty. By noon, the heron's stomach growled loudly with hunger.","Desperate for food, the heron searched the entire riverbank, but not a single trout or carp remained within reach. In the end, the starving bird had to settle for a tiny water snail hiding under a pebble. He realized too late that rejecting good opportunities out of pride can leave you with almost nothing."]}
+  };
+  const SUBJECTS = {
+    seni_musik: {
+    id: "seni_musik",
+    code: "MAPEL 01 // KURIKULUM MERDEKA",
+    name: "Seni Budaya (Seni Musik)",
+    subtitle: "ASAS Seni Budaya (Seni Musik) • Kelas X",
+    durationMinutes: 90,
+    groupByParenthesis: false,
+    questions: [
+      {
+      id: 1,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Dalam teori musik dasar, terdapat istilah khusus yang merujuk pada jarak tinggi rendahnya suara antara satu nada dengan nada lainnya, baik yang dibunyikan secara berurutan (melodis) maupun secara bersamaan (harmonis). Istilah yang dimaksud adalah ....",
+      options: [
+        { key: "A", text: "Birama" },
+        { key: "B", text: "Interval nada" },
+        { key: "C", text: "Tempo" },
+        { key: "D", text: "Timbre" },
+        { key: "E", text: "Dinamika" }
+      ],
+      correct: ["B"],
+      explanation: "Interval nada adalah jarak tinggi rendahnya antara satu nada dengan nada lainnya. Birama adalah ketukan berulang, tempo adalah kecepatan lagu, timbre adalah warna suara, dan dinamika adalah keras-lembutnya bunyi."
+      },
+      {
+      id: 2,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Susunan akord trinada mayor (seperti akord C mayor yang terdiri atas nada C–E–G) memiliki karakter musikal yang khas ketika dimainkan dalam sebuah komposisi lagu. Kesan atau karakter perasaan yang dilambangkan oleh akord mayor adalah ....",
+      options: [
+        { key: "A", text: "Sedih, muram, dan penuh kesenduan" },
+        { key: "B", text: "Tegang, mencekam, dan misterius" },
+        { key: "C", text: "Cerah, gembira, megah, dan optimis" },
+        { key: "D", text: "Gelisah, ragu-ragu, dan menggantung" },
+        { key: "E", text: "Hampa, datar, dan tanpa ekspresi" }
+      ],
+      correct: ["C"],
+      explanation: "Akord mayor memiliki jarak interval 2 – 1½ (ters mayor di bawah, ters minor di atas) sehingga menghasilkan nuansa cerah, riang, gembira, megah, dan optimis. Sebaliknya, akord minor memberi kesan sedih."
+      },
+      {
+      id: 3,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Perhatikan gambar notasi balok pada garis paranada berkunci G berikut ini! Nama nada yang terletak tepat pada garis bantu tersebut adalah ....",
+      svg: SVGS.ledgerC4,
+      svgCaption: "Notasi balok pada garis bantu pertama di bawah paranada kunci G",
+      options: [
+        { key: "A", text: "Nada C (Do tengah / C4)" },
+        { key: "B", text: "Nada D (Re / D4)" },
+        { key: "C", text: "Nada E (Mi / E4)" },
+        { key: "D", text: "Nada G (Sol / G4)" },
+        { key: "E", text: "Nada A (La / A3)" }
+      ],
+      correct: ["A"],
+      explanation: "Pada paranada kunci G, garis ke-1 adalah nada E4, spasi di bawah garis ke-1 adalah D4, dan satu garis bantu tepat di bawah paranada adalah nada C4 (Do tengah)."
+      },
+      {
+      id: 4,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Perhatikan ilustrasi pertunjukan musik tradisional berikut! Pertunjukan tersebut memadukan instrumen gamelan lokal (gambang dan kromong) dengan alat musik gesek pengaruh budaya Tionghoa (tehyan, kongahyan, dan sukong). Genre musik hasil akulturasi budaya tersebut adalah ....",
+      svg: SVGS.gambangKromong,
+      svgCaption: "Perpaduan instrumen lokal Nusantara dan alat musik gesek Tionghoa",
+      options: [
+        { key: "A", text: "Talempong Pacik" },
+        { key: "B", text: "Gambang Kromong" },
+        { key: "C", text: "Gamelan Degung" },
+        { key: "D", text: "Sasando Gong" },
+        { key: "E", text: "Kolintang Kayu" }
+      ],
+      correct: ["B"],
+      explanation: "Gambang Kromong adalah seni musik tradisional Betawi (Jakarta) hasil akulturasi budaya lokal Nusantara (gambang, kromong, gendang, kempul, gong) dengan budaya Tionghoa (tehyan, kongahyan, sukong)."
+      },
+      {
+      id: 5,
+      type: "multi",
+      topic: "Musik Modern & Nontradisi",
+      text: "Perhatikan daftar beberapa genre musik berikut ini! Pilihlah beberapa genre yang termasuk ke dalam kategori musik nontradisi (modern/kontemporer):",
+      options: [
+        { key: "A", text: "Musik Jazz" },
+        { key: "B", text: "Karawitan Gamelan Jawa" },
+        { key: "C", text: "Musik Rock" },
+        { key: "D", text: "Musik Pop" },
+        { key: "E", text: "Tembang Sunda Cianjuran" }
+      ],
+      correct: ["A", "C", "D"],
+      explanation: "Jazz (A), Rock (C), dan Pop (D) adalah genre musik nontradisi. Karawitan Jawa dan Tembang Sunda Cianjuran termasuk musik tradisional daerah."
+      },
+      {
+      id: 6,
+      type: "single",
+      topic: "Musik Modern & Nontradisi",
+      text: "Musik modern terus berkembang mengikuti kemajuan zaman dan teknologi audio. Manakah di antara pernyataan berikut yang BUKAN merupakan makna atau ciri dari musik modern?",
+      options: [
+        { key: "A", text: "Menggunakan instrumen akustik maupun elektrik serta teknologi rekaman studio" },
+        { key: "B", text: "Identitas pencipta (komposer/penulis lagu) dicantumkan secara jelas dan dilindungi hak cipta" },
+        { key: "C", text: "Bersifat anonim tanpa nama pencipta dan hanya diwariskan secara lisan untuk ritual adat" },
+        { key: "D", text: "Terbuka terhadap eksperimen harmoni, ritme, dan perpaduan lintas genre" },
+        { key: "E", text: "Dapat didokumentasikan melalui partitur notasi tertulis maupun rekaman digital" }
+      ],
+      correct: ["C"],
+      explanation: "Bersifat anonim (tidak diketahui penciptanya) dan diwariskan secara lisan untuk ritual adat merupakan ciri musik tradisional, bukan musik modern."
+      },
+      {
+      id: 7,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Tangga nada diatonis mayor memiliki pola jarak interval 1 – 1 – ½ – 1 – 1 – 1 – ½. Urutan susunan nada yang tepat pada tangga nada dasar (C mayor natural) adalah ....",
+      options: [
+        { key: "A", text: "C – D – E – F# – G – A – B – C'" },
+        { key: "B", text: "C – D – Eb – F – G – Ab – Bb – C'" },
+        { key: "C", text: "C – D – E – F – G – A – B – C'" },
+        { key: "D", text: "C – D – E – F – G – A – Bb – C'" },
+        { key: "E", text: "C – Db – E – F – G – Ab – B – C'" }
+      ],
+      correct: ["C"],
+      explanation: "Tangga nada dasar C mayor merupakan tangga nada natural tanpa tanda kromatik (# atau b), sehingga susunannya adalah C – D – E – F – G – A – B – C'."
+      },
+      {
+      id: 8,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Perhatikan ilustrasi ansambel musik tradisional khas Jakarta berikut yang biasa dimainkan untuk mengiringi arak-arakan pengantin Betawi maupun pertunjukan Ondel-ondel! Nama kesenian tradisional tersebut adalah ....",
+      svg: SVGS.tanjidor,
+      svgCaption: "Ansambel musik tiup logam dan tambur khas Betawi Jakarta",
+      options: [
+        { key: "A", text: "Tanjidor" },
+        { key: "B", text: "Angklung Buhun" },
+        { key: "C", text: "Gondang Sabangunan" },
+        { key: "D", text: "Gamelan Sekaten" },
+        { key: "E", text: "Mamanda" }
+      ],
+      correct: ["A"],
+      explanation: "Tanjidor adalah kesenian orkes musik tradisional khas Betawi (Jakarta) yang memadukan alat musik tiup logam (trompet, trombon, klarinet, tuba) dengan perkusi (tambur, bedug, simbal)."
+      },
+      {
+      id: 9,
+      type: "single",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Dalam penyajian sebuah ansambel musik, setiap instrumen memiliki peran musikal tertentu (ritmis, melodis, atau harmonis). Alat musik gendang/kendang diklasifikasikan ke dalam jenis alat musik ....",
+      options: [
+        { key: "A", text: "Melodis, karena mampu membunyikan rangkaian melodi utama lagu" },
+        { key: "B", text: "Harmonis, karena mampu memainkan tiga nada akord secara bersamaan" },
+        { key: "C", text: "Ritmis, karena berfungsi mengatur tempo, ketukan, dan irama lagu" },
+        { key: "D", text: "Kromatis, karena memiliki dua belas nada setengah laras lengkap" },
+        { key: "E", text: "Polifonis, karena dimainkan dengan menekan tuts papan nada" }
+      ],
+      correct: ["C"],
+      explanation: "Berdasarkan fungsi musikalnya, gendang/kendang termasuk alat musik ritmis karena tidak bernada tetap dan berfungsi mengendalikan irama, ketukan, serta perubahan tempo."
+      },
+      {
+      id: 10,
+      type: "single",
+      topic: "Musik Modern & Nontradisi",
+      text: "Dalam proses berkarya seni musik, seorang komponis maupun arranger dituntut memiliki kreativitas seni. Pengertian yang paling tepat mengenai kreativitas seni adalah ....",
+      options: [
+        { key: "A", text: "Kemampuan meniru karya musik musisi terkenal secara persis tanpa perubahan sedikit pun" },
+        { key: "B", text: "Kemampuan mencipta, mengolah, dan mengembangkan gagasan baru menjadi karya seni yang orisinal dan estetis" },
+        { key: "C", text: "Keterampilan menghafal seluruh teori tangga nada tanpa pernah mempraktikkannya" },
+        { key: "D", text: "Kegiatan mengumpulkan alat musik antik dari berbagai daerah sebagai koleksi pribadi" },
+        { key: "E", text: "Aturan baku yang melarang seniman menggabungkan unsur musik tradisi dengan unsur modern" }
+      ],
+      correct: ["B"],
+      explanation: "Kreativitas seni adalah daya cipta untuk menemukan, mengolah, dan mengembangkan ide maupun unsur artistik menjadi karya baru yang orisinal dan bernilai estetis."
+      },
+      {
+      id: 11,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Perhatikan gambar alat musik gesek tradisional dari Jakarta berikut yang memiliki tabung resonansi dari batok kelapa/kayu dan berdawai dua! Nama alat musik tradisional khas Jakarta tersebut adalah ....",
+      svg: SVGS.tehyan,
+      svgCaption: "Alat musik gesek tradisional dari Jakarta",
+      options: [
+        { key: "A", text: "Tarawangsa" },
+        { key: "B", text: "Tehyan" },
+        { key: "C", text: "Arbab" },
+        { key: "D", text: "Kesok-kesok" },
+        { key: "E", text: "Keso-keso" }
+      ],
+      correct: ["B"],
+      explanation: "Tehyan adalah alat musik gesek tradisional khas Betawi (Jakarta) yang mendapat pengaruh budaya Tionghoa dan menjadi instrumen pembawa melodi dalam ansambel Gambang Kromong."
+      },
+      {
+      id: 12,
+      type: "multi",
+      topic: "Teori Musik & Notasi",
+      text: "Tangga nada pentatonis hanya menggunakan lima nada pokok dalam satu oktaf (seperti laras pelog dan slendro). Pilihlah beberapa jenis musik yang menggunakan tangga nada pentatonis:",
+      options: [
+        { key: "A", text: "Karawitan Gamelan Jawa" },
+        { key: "B", text: "Musik Simfoni Orkestra Klasik Barat" },
+        { key: "C", text: "Gamelan Gong Kebyar Bali" },
+        { key: "D", text: "Musik Tradisional Jepang dan Tiongkok Kuno" },
+        { key: "E", text: "Musik Jazz Kromatik Bebop" }
+      ],
+      correct: ["A", "C", "D"],
+      explanation: "Tangga nada pentatonis (5 nada) digunakan pada Karawitan Jawa (A), Gamelan Bali (C), serta musik tradisional Asia Timur seperti Jepang dan Tiongkok (D)."
+      },
+      {
+      id: 13,
+      type: "multi",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Perhatikan daftar alat musik modern/nontradisi berikut! Pilihlah beberapa alat musik nontradisi yang memiliki dawai/senar (kordofon) sebagai sumber bunyinya:",
+      options: [
+        { key: "A", text: "Biola (Violin)" },
+        { key: "B", text: "Saksofon (Saxophone)" },
+        { key: "C", text: "Cello" },
+        { key: "D", text: "Gitar Akustik" },
+        { key: "E", text: "Klarinet (Clarinet)" }
+      ],
+      correct: ["A", "C", "D"],
+      explanation: "Biola (A), Cello (C), dan Gitar Akustik (D) menghasilkan bunyi dari getaran dawai/senar (kordofon). Saksofon dan klarinet adalah alat musik tiup (aerofon)."
+      },
+      {
+      id: 14,
+      type: "single",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Perhatikan pasangan alat musik tradisional Nusantara berikut ini! Pasangan alat musik tradisional yang keduanya memiliki dawai (senar) sebagai sumber bunyi adalah ....",
+      options: [
+        { key: "A", text: "Angklung dan Tifa" },
+        { key: "B", text: "Sasando dan Kecapi" },
+        { key: "C", text: "Saluang dan Kolintang" },
+        { key: "D", text: "Bonang dan Serunai" },
+        { key: "E", text: "Kendang dan Saron" }
+      ],
+      correct: ["B"],
+      explanation: "Sasando (NTT) dan Kecapi (Jawa Barat/Sulawesi) keduanya merupakan alat musik tradisional berdawai (kordofon) yang dimainkan dengan cara dipetik."
+      },
+      {
+      id: 15,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Angklung merupakan alat musik tradisional bernada ganda yang terbuat dari bilah-bilah tabung bambu dan dibunyikan dengan cara digoyangkan. Alat musik yang telah diakui UNESCO sebagai Warisan Budaya Takbenda Dunia ini berasal dari daerah ....",
+      options: [
+        { key: "A", text: "Jawa Tengah" },
+        { key: "B", text: "Sulawesi Utara" },
+        { key: "C", text: "Jawa Barat" },
+        { key: "D", text: "Sumatera Barat" },
+        { key: "E", text: "Kalimantan Timur" }
+      ],
+      correct: ["C"],
+      explanation: "Angklung berasal dari Provinsi Jawa Barat (masyarakat Sunda) dan dikukuhkan UNESCO sebagai Warisan Budaya Takbenda Dunia pada tahun 2010."
+      },
+      {
+      id: 16,
+      type: "tf",
+      topic: "Teori Musik & Notasi",
+      text: "Tentukan nilai BENAR atau SALAH untuk setiap pernyataan berikut mengenai tanda birama 4/4 dalam notasi musik:",
+      statements: [
+        { text: "1. Dalam setiap satu ruas birama bertanda 4/4 terdapat 4 ketukan.", answer: true },
+        { text: "2. Nilai setiap satu ketukan pada birama 4/4 diwakili oleh not seperempat (1/4).", answer: true },
+        { text: "3. Satu buah not penuh (whole note) bernilai 4 ketukan sehingga dapat mengisi penuh satu ruas birama 4/4.", answer: true },
+        { text: "4. Tanda birama 4/4 berarti dalam satu ruas birama maksimal hanya boleh diisi 4 not seperdelapan.", answer: false }
+      ],
+      explanation: "Angka pembilang (4) menyatakan 4 ketukan per ruas birama, dan penyebut (4) menyatakan satuan tiap ketukan adalah not 1/4. Jadi satu ruas birama 4/4 setara dengan 4 not 1/4 atau 1 not penuh, bukan 4 not 1/8 (yang hanya bernilai 2 ketuk)."
+      },
+      {
+      id: 17,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Dalam mempelajari harmoni dan melodi, istilah interval musik sering disebut juga sebagai selang nada. Definisi yang paling tepat mengenai interval musik adalah ....",
+      options: [
+        { key: "A", text: "Perbedaan tinggi rendahnya jarak antara dua buah nada" },
+        { key: "B", text: "Banyaknya jumlah ketukan di dalam satu ruas birama" },
+        { key: "C", text: "Perubahan volume suara dari lembut ke keras secara bertahap" },
+        { key: "D", text: "Pengulangan motif melodi yang sama secara terus-menerus" },
+        { key: "E", text: "Kecepatan ketukan dasar dalam satuan beat per minute (BPM)" }
+      ],
+      correct: ["A"],
+      explanation: "Interval musik (selang nada) adalah perbedaan atau jarak tinggi rendahnya dua buah nada, misalnya C ke D berjarak 1 nada (sekonde mayor)."
+      },
+      {
+      id: 18,
+      type: "multi",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Perhatikan beberapa judul lagu daerah Nusantara di bawah ini! Pilihlah judul-judul lagu tradisional yang berasal dari daerah Jakarta (Betawi):",
+      options: [
+        { key: "A", text: "Jali-Jali" },
+        { key: "B", text: "Kicir-Kicir" },
+        { key: "C", text: "Manuk Dadali" },
+        { key: "D", text: "Ondel-Ondel" },
+        { key: "E", text: "Gundul-Gundul Pacul" }
+      ],
+      correct: ["A", "B", "D"],
+      explanation: "Jali-Jali (A), Kicir-Kicir (B), dan Ondel-Ondel (D) berasal dari Jakarta (Betawi). Manuk Dadali dari Jawa Barat, sedangkan Gundul-Gundul Pacul dari Jawa Tengah."
+      },
+      {
+      id: 19,
+      type: "multi",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Alat musik tradisional Nusantara dimainkan dengan beragam teknik seperti ditiup, dipetik, digesek, digoyangkan, dan dipukul. Pilihlah beberapa alat musik tradisional yang dimainkan dengan cara DIPUKUL:",
+      options: [
+        { key: "A", text: "Tifa (Papua & Maluku)" },
+        { key: "B", text: "Saluang (Sumatera Barat)" },
+        { key: "C", text: "Kolintang (Sulawesi Utara)" },
+        { key: "D", text: "Bonang (Jawa)" },
+        { key: "E", text: "Sampek / Sape (Kalimantan)" }
+      ],
+      correct: ["A", "C", "D"],
+      explanation: "Tifa (A) dipukul dengan tangan, Kolintang (C) dipukul dengan stik kayu berlapis karet/kain, dan Bonang (D) dipukul dengan tabuh. Saluang ditiup, sedangkan Sampek dipetik."
+      },
+      {
+      id: 20,
+      type: "multi",
+      topic: "Musik Modern & Nontradisi",
+      text: "Wage Rudolf Soepratman merupakan komponis sekaligus pahlawan nasional Indonesia yang berjasa besar membangkitkan semangat kebangsaan melalui musik. Pilihlah karya lagu ciptaan Wage Rudolf Soepratman di bawah ini:",
+      options: [
+        { key: "A", text: "Indonesia Raya" },
+        { key: "B", text: "Ibu Kita Kartini" },
+        { key: "C", text: "Bagimu Negeri" },
+        { key: "D", text: "Dari Sabang Sampai Merauke" },
+        { key: "E", text: "Bangun Pemudi Pemuda" }
+      ],
+      correct: ["A", "B"],
+      explanation: "Indonesia Raya (A) dan Ibu Kita Kartini (B) adalah karya W.R. Soepratman. Bagimu Negeri ciptaan Kusbini, Dari Sabang Sampai Merauke ciptaan R. Suharjo, dan Bangun Pemudi Pemuda ciptaan Alfred Simanjuntak."
+      },
+      {
+      id: 21,
+      type: "tf",
+      topic: "Teori Musik & Notasi",
+      text: "Cermati empat pernyataan mengenai hakikat dan definisi seni musik berikut ini, lalu tentukan nilai BENAR atau SALAH pada masing-masing pernyataan:",
+      statements: [
+        { text: "1. Seni musik menggunakan medium bunyi/suara yang diolah melalui unsur ritme, melodi, harmoni, dan dinamika untuk mengekspresikan nilai estetis.", answer: true },
+        { text: "2. Seluruh suara bising di lingkungan sekitar tanpa pengaturan struktur, irama, maupun tujuan estetis tetap dikategorikan sebagai karya seni musik.", answer: false },
+        { text: "3. Unsur titik, garis, bidang, dan tekstur visual merupakan elemen pokok pembentuk karya seni musik.", answer: false },
+        { text: "4. Tanda diam (istirahat) memiliki peran musikal yang sama pentingnya dengan bunyi dalam membentuk frasa melodi dan ekspresi lagu.", answer: true }
+      ],
+      explanation: "Pernyataan (1) dan (4) benar karena musik mengolah bunyi dan jeda secara estetis. Pernyataan (2) salah karena bunyi bising acak bukan karya musik, dan pernyataan (3) salah karena elemen tersebut merupakan unsur seni rupa."
+      },
+      {
+      id: 22,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Selain Gambang Kromong dan Tanjidor, wilayah Jakarta juga memiliki genre musik tradisional Betawi yang berkembang dari perpaduan budaya Melayu-Islam, memadukan pantun berbalas dengan iringan harmonium, biola, rebana, dan gendang. Genre musik khas Jakarta tersebut adalah ....",
+      options: [
+        { key: "A", text: "Orkes Samrah Betawi" },
+        { key: "B", text: "Tarling Cirebonan" },
+        { key: "C", text: "Campursari" },
+        { key: "D", text: "Cilokaq" },
+        { key: "E", text: "Karungut" }
+      ],
+      correct: ["A"],
+      explanation: "Orkes Samrah adalah genre musik tradisional khas Betawi (Jakarta) yang membawakan lagu-lagu berirama Melayu dengan selingan pantun dan tari."
+      },
+      {
+      id: 23,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Perhatikan gambar empat not balok secara berurutan dari kiri ke kanan pada paranada kunci G berikut! Urutan nama nada yang tertulis adalah ....",
+      svg: SVGS.notesFGAB,
+      svgCaption: "Empat not balok pada paranada kunci G dari kiri (1) ke kanan (4)",
+      options: [
+        { key: "A", text: "E – F – G – A" },
+        { key: "B", text: "F – G – A – B" },
+        { key: "C", text: "G – A – B – C'" },
+        { key: "D", text: "D – E – F – G" },
+        { key: "E", text: "C – D – E – F" }
+      ],
+      correct: ["B"],
+      explanation: "Pada kunci G: not (1) di spasi ke-1 = F (Fa), not (2) di garis ke-2 = G (Sol), not (3) di spasi ke-2 = A (La), dan not (4) di garis ke-3 = B (Si). Jadi urutannya adalah F – G – A – B."
+      },
+      {
+      id: 24,
+      type: "single",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Cermati empat pernyataan mengenai pengelompokan alat musik tradisional berdasarkan sistem Hornbostel-Sachs berikut:\n(1) Idiofon adalah alat musik yang sumber bunyinya berasal dari badan alat itu sendiri, contohnya angklung dan kolintang.\n(2) Aerofon adalah alat musik yang sumber bunyinya berasal dari getaran selaput kulit, contohnya tifa dan kendang.\n(3) Kordofon adalah alat musik yang sumber bunyinya berasal dari getaran dawai, contohnya sasando dan kecapi.\n(4) Membranofon adalah alat musik yang sumber bunyinya berasal dari getaran udara, contohnya saluang dan serunai.\n\nPasangan pernyataan yang BENAR ditunjukkan oleh nomor ....",
+      options: [
+        { key: "A", text: "(1) dan (2)" },
+        { key: "B", text: "(1) dan (3)" },
+        { key: "C", text: "(2) dan (3)" },
+        { key: "D", text: "(2) dan (4)" },
+        { key: "E", text: "(3) dan (4)" }
+      ],
+      correct: ["B"],
+      explanation: "Pernyataan (1) benar (idiofon = badan alat bergetar) dan pernyataan (3) benar (kordofon = dawai bergetar). Pernyataan (2) dan (4) tertukar antara aerofon (udara) dan membranofon (kulit/membran)."
+      },
+      {
+      id: 25,
+      type: "single",
+      topic: "Teori Musik & Notasi",
+      text: "Perhatikan gambar simbol musik yang diletakkan di awal garis paranada berikut! Simbol tersebut melingkari garis kedua dari bawah sebagai patokan letak nada G. Nama istilah dari simbol tersebut adalah ....",
+      svg: SVGS.symbolTrebleClef,
+      svgCaption: "Simbol penentu letak nada di awal garis paranada",
+      options: [
+        { key: "A", text: "Kunci F (Bass Clef)" },
+        { key: "B", text: "Kunci C (Alto Clef)" },
+        { key: "C", text: "Kunci G (Treble Clef)" },
+        { key: "D", text: "Tanda Mula Kres (Sharp)" },
+        { key: "E", text: "Tanda Istirahat Penuh (Whole Rest)" }
+      ],
+      correct: ["C"],
+      explanation: "Simbol tersebut adalah Kunci G (Treble Clef / G Clef). Lengkungan tengahnya melingkari garis ke-2 dari bawah pada paranada sehingga ditetapkan sebagai nada G4."
+      },
+      {
+      id: 26,
+      type: "single",
+      topic: "Musik Tradisional Nusantara & Jakarta",
+      text: "Musik tradisional Nusantara memiliki karakteristik khas yang membedakannya dengan musik modern. Berikut ini yang BUKAN merupakan ciri-ciri dari musik tradisional adalah ....",
+      options: [
+        { key: "A", text: "Dipelajari dan diwariskan secara lisan dari generasi ke generasi" },
+        { key: "B", text: "Syair lagunya umumnya menggunakan bahasa serta dialek daerah setempat" },
+        { key: "C", text: "Wajib ditulis menggunakan partitur notasi balok standar Eropa dan berorientasi komersial industri" },
+        { key: "D", text: "Banyak menggunakan tangga nada daerah seperti pentatonis pelog dan slendro" },
+        { key: "E", text: "Sering kali bersifat anonim dan menyatu dengan kegiatan adat maupun upacara masyarakat" }
+      ],
+      correct: ["C"],
+      explanation: "Musik tradisional tidak mewajibkan partitur notasi balok standar Eropa maupun orientasi industri komersial; musik tradisional tumbuh dari tradisi lisan dan kearifan lokal."
+      },
+      {
+      id: 27,
+      type: "tf",
+      topic: "Teori Musik & Notasi",
+      text: "Perhatikan gambar empat not balok yang masing-masing berada tepat pada garis ke-1, ke-2, ke-3, dan ke-4 dari bawah pada paranada kunci G berikut! Tentukan BENAR atau SALAH untuk identifikasi masing-masing not tersebut:",
+      svg: SVGS.notesLinesEGBD,
+      svgCaption: "Posisi Not 1 (garis ke-1), Not 2 (garis ke-2), Not 3 (garis ke-3), dan Not 4 (garis ke-4)",
+      statements: [
+        { text: "1. Not 1 yang terletak tepat pada garis ke-1 dari bawah adalah nada E (Mi).", answer: true },
+        { text: "2. Not 2 yang terletak tepat pada garis ke-2 dari bawah adalah nada G (Sol).", answer: true },
+        { text: "3. Not 3 yang terletak tepat pada garis ke-3 dari bawah adalah nada C (Do).", answer: false },
+        { text: "4. Not 4 yang terletak tepat pada garis ke-4 dari bawah adalah nada D (Re tinggi).", answer: true }
+      ],
+      explanation: "Urutan nada pada lima garis paranada kunci G dari bawah ke atas adalah E – G – B – D – F. Jadi Not 1 = E (Benar), Not 2 = G (Benar), Not 3 seharusnya B/Si bukan C (Salah), dan Not 4 = D (Benar)."
+      },
+      {
+      id: 28,
+      type: "multi",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Perhatikan gambar instrumen musik Sasando dari Pulau Rote (Nusa Tenggara Timur) berikut ini! Pilihlah beberapa kategori yang tepat untuk instrumen musik pada gambar:",
+      svg: SVGS.sasando,
+      svgCaption: "Instrumen musik Sasando dari Pulau Rote, NTT",
+      options: [
+        { key: "A", text: "Termasuk kelompok kordofon karena sumber bunyinya berasal dari getaran dawai" },
+        { key: "B", text: "Merupakan alat musik tradisional Nusantara khas Nusa Tenggara Timur" },
+        { key: "C", text: "Dimainkan dengan teknik dipetik menggunakan jari-jari kedua tangan" },
+        { key: "D", text: "Termasuk kelompok aerofon karena menggunakan wadah daun lontar" },
+        { key: "E", text: "Dikategorikan sebagai alat musik ritmis yang tidak memiliki tinggi rendah nada" }
+      ],
+      correct: ["A", "B", "C"],
+      explanation: "Sasando berasal dari Pulau Rote, NTT (B), tergolong kordofon karena berdawai (A), dan dimainkan dengan cara dipetik (C). Daun lontar berfungsi sebagai resonator bunyi."
+      },
+      {
+      id: 29,
+      type: "single",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Perhatikan gambar instrumen gamelan tradisional yang terdiri atas bilah-bilah logam perunggu berjajar di atas rancakan kayu dan dimainkan dengan tabuh kayu berikut! Nama alat musik tradisional tersebut adalah ....",
+      svg: SVGS.saron,
+      svgCaption: "Instrumen gamelan berbilah logam di atas rancakan kayu",
+      options: [
+        { key: "A", text: "Saron" },
+        { key: "B", text: "Bonang" },
+        { key: "C", text: "Kempul" },
+        { key: "D", text: "Kendang" },
+        { key: "E", text: "Rebab" }
+      ],
+      correct: ["A"],
+      explanation: "Saron adalah instrumen gamelan berbentuk bilah-bilah logam (perunggu/kuningan) di atas rancakan kayu memanjang yang dimainkan dengan cara dipukul menggunakan tabuh kayu."
+      },
+      {
+      id: 30,
+      type: "single",
+      topic: "Klasifikasi & Identifikasi Alat Musik",
+      text: "Perhatikan gambar instrumen gamelan tradisional yang tersusun atas deretan gong-gong kecil berpencon (memiliki tonjolan di bagian tengah) yang diletakkan mendatar di atas tali pada rancakan kayu berikut! Nama alat musik tersebut adalah ....",
+      svg: SVGS.bonang,
+      svgCaption: "Instrumen gamelan berbentuk pencon yang tersusun mendatar dalam rancakan",
+      options: [
+        { key: "A", text: "Gender" },
+        { key: "B", text: "Gambang" },
+        { key: "C", text: "Bonang" },
+        { key: "D", text: "Slenthem" },
+        { key: "E", text: "Siter" }
+      ],
+      correct: ["C"],
+      explanation: "Bonang adalah instrumen gamelan berbentuk deretan gong kecil berpencon (memiliki tonjolan bulat di tengah) yang ditata dalam rancakan kayu. Gender, gambang, dan slenthem berbentuk bilah, sedangkan siter adalah alat musik petik."
+      }
+    ]
+    },
+    fisika: {
+    id: "fisika",
+    code: "MAPEL 02 // KISI-KISI 2026",
+    name: "Fisika (Pengukuran & Metode Ilmiah)",
+    subtitle: "ASAS Ganjil Fisika • Kelas X (2026)",
+    durationMinutes: 90,
+    groupByParenthesis: true,
+    questions: [
+      {
+      id: 1,
+      type: "single",
+      topic: "1. Angka Penting (Pengertian & Angka Eksak)",
+      text: "Dalam suatu praktikum pengukuran massa kelereng identik, diperoleh massa sebutir kelereng sebesar 0,004050 kg. Jika di dalam kotak terdapat 25 butir kelereng hasil membilang, jumlah angka penting pada hasil pengukuran massa dan jenis bilangan dari jumlah kelereng berturut-turut adalah ....",
+      options: [
+        { key: "A", text: "7 angka penting dan angka penting" },
+        { key: "B", text: "6 angka penting dan angka eksak" },
+        { key: "C", text: "4 angka penting dan angka eksak" },
+        { key: "D", text: "3 angka penting dan angka penting" },
+        { key: "E", text: "4 angka penting dan angka penting" }
+      ],
+      correct: ["C"],
+      explanation: "Pada bilangan 0,004050 kg, tiga angka nol di depan angka 4 bukan angka penting. Angka 4, 0 (di antara bukan nol), 5, dan 0 (di belakang angka bukan nol setelah tanda desimal) merupakan angka penting, sehingga berjumlah 4 angka penting. Sementara itu, 25 butir kelereng diperoleh dari membilang (menghitung satuan utuh), sehingga termasuk angka eksak."
+      },
+      {
+      id: 2,
+      type: "multi",
+      topic: "1. Angka Penting (Pengertian & Angka Eksak)",
+      text: "Perhatikan pernyataan-pernyataan berikut mengenai aturan angka penting dan angka eksak! Pilihlah semua pernyataan yang BENAR.",
+      options: [
+        { key: "A", text: "Semua angka nol yang terletak di sebelah kiri angka bukan nol pertama bukanlah angka penting." },
+        { key: "B", text: "Bilangan yang diperoleh dari kegiatan membilang memiliki jumlah angka penting yang tak terhingga." },
+        { key: "C", text: "Angka nol yang terletak di sebelah kanan tanda desimal dan mengikuti angka bukan nol bukan merupakan angka penting." },
+        { key: "D", text: "Hasil pengukuran panjang 12,05 cm memiliki 4 angka penting karena angka nol berada di antara angka bukan nol." },
+        { key: "E", text: "Konstanta π dalam rumus keliling lingkaran K = 2πr merupakan hasil pengukuran sehingga memiliki 3 angka penting." }
+      ],
+      correct: ["A", "B", "D"],
+      explanation: "Pernyataan A, B, dan D benar. Angka nol di depan angka bukan nol pertama (misal 0,005) bukan AP; bilangan hasil membilang adalah angka eksak dengan jumlah AP tak hingga; nol di antara bukan nol (12,05) adalah AP. Pernyataan C salah karena nol di belakang desimal setelah bukan nol (misal 2,50) adalah AP. Pernyataan E salah karena 2 dan π dalam rumus adalah bilangan eksak."
+      },
+      {
+      id: 3,
+      type: "single",
+      topic: "1. Angka Penting (Penjumlahan & Pengurangan AP)",
+      text: "Seorang siswa menimbang tiga buah potongan logam menggunakan neraca digital dengan hasil masing-masing 12,45 g; 3,2 g; dan 0,128 g. Menurut aturan angka penting, massa total ketiga potongan logam tersebut adalah ....",
+      options: [
+        { key: "A", text: "15,778 g" },
+        { key: "B", text: "15,78 g" },
+        { key: "C", text: "15,8 g" },
+        { key: "D", text: "16 g" },
+        { key: "E", text: "15,7 g" }
+      ],
+      correct: ["C"],
+      explanation: "12,45 g (2 desimal) + 3,2 g (1 desimal) + 0,128 g (3 desimal) = 15,778 g. Aturan penjumlahan angka penting menetapkan hasil harus memiliki jumlah angka di belakang koma paling sedikit (1 angka di belakang koma), sehingga dibulatkan menjadi 15,8 g."
+      },
+      {
+      id: 4,
+      type: "single",
+      topic: "1. Angka Penting (Penjumlahan & Pengurangan AP)",
+      text: "Panjang seutas pita diukur sebesar 45,62 cm. Kemudian pita tersebut dipotong sepanjang 12,4 cm. Berdasarkan aturan angka penting, sisa panjang pita adalah ....",
+      options: [
+        { key: "A", text: "33,22 cm" },
+        { key: "B", text: "33,2 cm" },
+        { key: "C", text: "33,3 cm" },
+        { key: "D", text: "33 cm" },
+        { key: "E", text: "33,20 cm" }
+      ],
+      correct: ["B"],
+      explanation: "45,62 cm (2 angka di belakang koma) - 12,4 cm (1 angka di belakang koma) = 33,22 cm. Karena batas angka di belakang koma paling sedikit adalah 1 angka, hasilnya dibulatkan menjadi 33,2 cm."
+      },
+      {
+      id: 5,
+      type: "single",
+      topic: "1. Angka Penting (Perkalian & Pembagian AP)",
+      text: "Sebuah pelat logam berbentuk persegi panjang memiliki panjang 14,2 cm dan lebar 3,1 cm. Menurut aturan angka penting, luas pelat logam tersebut adalah ....",
+      options: [
+        { key: "A", text: "44,02 cm²" },
+        { key: "B", text: "44,0 cm²" },
+        { key: "C", text: "44 cm²" },
+        { key: "D", text: "45 cm²" },
+        { key: "E", text: "4,4 × 10² cm²" }
+      ],
+      correct: ["C"],
+      explanation: "Panjang = 14,2 cm (3 AP) dan lebar = 3,1 cm (2 AP). Hasil perkalian: 14,2 × 3,1 = 44,02 cm². Sesuai aturan perkalian AP, hasilnya mengikuti jumlah AP paling sedikit (2 AP), yaitu 44 cm²."
+      },
+      {
+      id: 6,
+      type: "single",
+      topic: "1. Angka Penting (Perkalian & Pembagian AP)",
+      text: "Hasil pengukuran massa sebuah balok kayu adalah 74,88 g dan volumenya 2,4 cm³. Berdasarkan aturan angka penting, massa jenis balok kayu tersebut adalah ....",
+      options: [
+        { key: "A", text: "31,20 g/cm³" },
+        { key: "B", text: "31,2 g/cm³" },
+        { key: "C", text: "31 g/cm³" },
+        { key: "D", text: "32 g/cm³" },
+        { key: "E", text: "30 g/cm³" }
+      ],
+      correct: ["C"],
+      explanation: "Massa = 74,88 g (4 AP) dan volume = 2,4 cm³ (2 AP). Massa jenis ρ = 74,88 / 2,4 = 31,2 g/cm³. Karena jumlah AP terkecil adalah 2 AP, hasil dibulatkan menjadi 31 g/cm³."
+      },
+      {
+      id: 7,
+      type: "single",
+      topic: "1. Angka Penting (Pangkat & Akar AP)",
+      text: "Panjang rusuk sebuah kubus diukur menggunakan jangka sorong sebesar 2,3 cm. Berdasarkan aturan angka penting, volume kubus tersebut adalah ....",
+      options: [
+        { key: "A", text: "12,167 cm³" },
+        { key: "B", text: "12,17 cm³" },
+        { key: "C", text: "12,2 cm³" },
+        { key: "D", text: "12 cm³" },
+        { key: "E", text: "13 cm³" }
+      ],
+      correct: ["D"],
+      explanation: "Panjang rusuk s = 2,3 cm memiliki 2 AP. Volume kubus V = s³ = (2,3)³ = 12,167 cm³. Hasil pemangkatan harus memiliki jumlah AP yang sama dengan bilangan yang dipangkatkan (2 AP), sehingga menjadi 12 cm³."
+      },
+      {
+      id: 8,
+      type: "single",
+      topic: "1. Angka Penting (Pangkat & Akar AP)",
+      text: "Luas sebidang pelat berbentuk persegi diketahui sebesar 625 cm². Menurut aturan penarikan akar angka penting, panjang sisi persegi tersebut harus dituliskan sebagai ....",
+      options: [
+        { key: "A", text: "25 cm" },
+        { key: "B", text: "25,0 cm" },
+        { key: "C", text: "25,00 cm" },
+        { key: "D", text: "2,5 × 10¹ cm" },
+        { key: "E", text: "30 cm" }
+      ],
+      correct: ["B"],
+      explanation: "Bilangan 625 memiliki 3 angka penting. Hasil akar √625 = 25 harus tetap dituliskan dalam 3 angka penting dengan menambahkan angka nol di belakang tanda desimal menjadi 25,0 cm."
+      },
+      {
+      id: 9,
+      type: "single",
+      topic: "2. Pembulatan (termasuk pembulatan AP)",
+      text: "Dua batang kawat masing-masing memiliki panjang terukur 3,465 m dan 3,475 m. Jika kedua hasil pengukuran tersebut dibulatkan hingga menjadi 3 angka penting, maka hasilnya berturut-turut adalah ....",
+      options: [
+        { key: "A", text: "3,47 m dan 3,48 m" },
+        { key: "B", text: "3,46 m dan 3,47 m" },
+        { key: "C", text: "3,46 m dan 3,48 m" },
+        { key: "D", text: "3,47 m dan 3,47 m" },
+        { key: "E", text: "3,50 m dan 3,50 m" }
+      ],
+      correct: ["C"],
+      explanation: "Menurut aturan pembulatan angka tepat 5 (tanpa angka lain di belakangnya): jika angka sebelum 5 adalah genap (6), maka dibiarkan tetap (3,46 m); jika angka sebelum 5 adalah ganjil (7), maka dibulatkan ke atas (3,48 m)."
+      },
+      {
+      id: 10,
+      type: "tf",
+      topic: "2. Pembulatan (termasuk pembulatan AP)",
+      text: "Tentukan apakah setiap pernyataan pembulatan angka penting berikut BENAR atau SALAH!",
+      statements: [
+        { text: "1. Hasil pengukuran 18,349 cm jika dibulatkan menjadi 3 angka penting adalah 18,3 cm.", answer: true },
+        { text: "2. Hasil pengukuran 0,07285 kg jika dibulatkan menjadi 3 angka penting adalah 0,073 kg.", answer: false },
+        { text: "3. Hasil pengukuran 425,6 s jika dibulatkan menjadi 2 angka penting dapat ditulis menjadi 4,3 × 10² s.", answer: true }
+      ],
+      explanation: "Pernyataan 1 Benar (angka ke-4 adalah 4 < 5 sehingga dibulatkan ke bawah menjadi 18,3 cm). Pernyataan 2 Salah karena 0,07285 memiliki 4 AP (7, 2, 8, 5); pembulatan menjadi 3 AP dengan aturan angka 5 setelah angka genap (8) menghasilkan 0,0728 kg. Pernyataan 3 Benar (425,6 dibulatkan 2 AP menjadi 430 = 4,3 × 10² s)."
+      },
+      {
+      id: 11,
+      type: "single",
+      topic: "2. Pembulatan (termasuk pembulatan AP)",
+      text: "Diameter sebuah cincin logam diukur sebesar 4,2 cm. Jika digunakan nilai π = 3,14 (3 angka penting), keliling cincin tersebut setelah dibulatkan sesuai aturan angka penting adalah ....",
+      options: [
+        { key: "A", text: "13,188 cm" },
+        { key: "B", text: "13,19 cm" },
+        { key: "C", text: "13,2 cm" },
+        { key: "D", text: "13 cm" },
+        { key: "E", text: "14 cm" }
+      ],
+      correct: ["D"],
+      explanation: "K = π × d = 3,14 (3 AP) × 4,2 (2 AP) = 13,188 cm. Hasil perkalian dibulatkan mengikuti jumlah AP paling sedikit (2 AP), yaitu 13 cm."
+      },
+      {
+      id: 12,
+      type: "single",
+      topic: "3. Notasi Ilmiah",
+      text: "Diameter rata-rata suatu jenis bakteri hasil pengamatan mikroskop elektron adalah 0,00000240 m. Penulisan diameter bakteri tersebut dalam notasi ilmiah yang mempertahankan jumlah angka pentingnya adalah ....",
+      options: [
+        { key: "A", text: "2,4 × 10⁻⁶ m" },
+        { key: "B", text: "2,40 × 10⁻⁶ m" },
+        { key: "C", text: "24,0 × 10⁻⁷ m" },
+        { key: "D", text: "0,240 × 10⁻⁵ m" },
+        { key: "E", text: "2,40 × 10⁶ m" }
+      ],
+      correct: ["B"],
+      explanation: "Bilangan 0,00000240 memiliki 3 AP (2, 4, dan 0 terakhir). Dalam notasi ilmiah a × 10ⁿ dengan 1 ≤ a < 10, tanda koma digeser 6 langkah ke kanan sehingga menjadi 2,40 × 10⁻⁶ m (tetap 3 AP)."
+      },
+      {
+      id: 13,
+      type: "single",
+      topic: "3. Notasi Ilmiah",
+      text: "Jarak rata-rata antara Bumi dan Matahari adalah 149.600.000.000 m (memiliki 4 angka penting). Penulisan jarak tersebut dalam bentuk notasi ilmiah yang benar adalah ....",
+      options: [
+        { key: "A", text: "14,96 × 10¹⁰ m" },
+        { key: "B", text: "1,496 × 10¹¹ m" },
+        { key: "C", text: "1,4960 × 10¹¹ m" },
+        { key: "D", text: "0,1496 × 10¹² m" },
+        { key: "E", text: "1,50 × 10¹¹ m" }
+      ],
+      correct: ["B"],
+      explanation: "Menggeser tanda desimal 11 tempat ke kiri menghasilkan mantisa 1,496 (4 AP, memenuhi 1 ≤ a < 10) dengan orde 10¹¹, sehingga ditulis 1,496 × 10¹¹ m."
+      },
+      {
+      id: 14,
+      type: "multi",
+      topic: "3. Notasi Ilmiah",
+      text: "Manakah di antara penulisan notasi ilmiah berikut yang sudah memenuhi aturan baku notasi ilmiah (1 ≤ a < 10) sekaligus tepat konversinya? Pilihlah semua jawaban yang BENAR.",
+      options: [
+        { key: "A", text: "0,00052 kg = 5,2 × 10⁻⁴ kg" },
+        { key: "B", text: "78.500 m = 78,5 × 10³ m" },
+        { key: "C", text: "3.000.000 s = 3,0 × 10⁶ s (jika 2 AP)" },
+        { key: "D", text: "0,0904 A = 9,04 × 10⁻² A" },
+        { key: "E", text: "450 K = 0,45 × 10³ K" }
+      ],
+      correct: ["A", "C", "D"],
+      explanation: "Pilihan A (5,2 × 10⁻⁴ kg), C (3,0 × 10⁶ s), dan D (9,04 × 10⁻² A) memenuhi syarat 1 ≤ a < 10 dan pangkat sepuluh yang benar. Pilihan B salah karena 78,5 ≥ 10; pilihan E salah karena 0,45 < 1."
+      },
+      {
+      id: 15,
+      type: "single",
+      topic: "4. Konversi Satuan Besaran Pokok",
+      text: "Selembar kertas memiliki ketebalan 0,08 mm dan massa 250 mg. Jika kedua besaran pokok tersebut dikonversi ke dalam satuan Sistem Internasional (SI), nilainya berturut-turut adalah ....",
+      options: [
+        { key: "A", text: "8 × 10⁻⁵ m dan 2,5 × 10⁻⁴ kg" },
+        { key: "B", text: "8 × 10⁻⁴ m dan 2,5 × 10⁻³ kg" },
+        { key: "C", text: "8 × 10⁻⁵ m dan 2,5 × 10⁻¹ kg" },
+        { key: "D", text: "8 × 10⁻² m dan 2,5 × 10⁻⁴ kg" },
+        { key: "E", text: "8 × 10⁻⁶ m dan 2,5 × 10⁻⁵ kg" }
+      ],
+      correct: ["A"],
+      explanation: "1 mm = 10⁻³ m, maka 0,08 mm = 8 × 10⁻² × 10⁻³ m = 8 × 10⁻⁵ m. 1 mg = 10⁻⁶ kg, maka 250 mg = 2,5 × 10² × 10⁻⁶ kg = 2,5 × 10⁻⁴ kg."
+      },
+      {
+      id: 16,
+      type: "single",
+      topic: "4. Konversi Satuan Besaran Pokok",
+      text: "Sebuah pemanas air bekerja selama 2 jam 15 menit hingga suhu air mencapai 27 °C. Jika waktu dan suhu tersebut dinyatakan dalam satuan SI, nilainya berturut-turut adalah ....",
+      options: [
+        { key: "A", text: "135 s dan 27 K" },
+        { key: "B", text: "8.100 s dan 300 K" },
+        { key: "C", text: "7.215 s dan 300 K" },
+        { key: "D", text: "8.100 s dan 246 K" },
+        { key: "E", text: "4.500 s dan 300 K" }
+      ],
+      correct: ["B"],
+      explanation: "Satuan SI waktu adalah sekon (s): 2 jam 15 menit = (2 × 3.600 s) + (15 × 60 s) = 7.200 + 900 = 8.100 s. Satuan SI suhu adalah Kelvin (K): T = 27 + 273 = 300 K."
+      },
+      {
+      id: 17,
+      type: "single",
+      topic: "4. Konversi Satuan Besaran Pokok",
+      text: "Sebuah rangkaian elektronika dialiri arus listrik sebesar 450 mA dan memancarkan cahaya dengan panjang gelombang 500 nm. Dalam satuan SI, nilai kuat arus dan panjang gelombang tersebut adalah ....",
+      options: [
+        { key: "A", text: "4,5 A dan 5 × 10⁻⁶ m" },
+        { key: "B", text: "0,45 A dan 5 × 10⁻⁷ m" },
+        { key: "C", text: "0,045 A dan 5 × 10⁻⁹ m" },
+        { key: "D", text: "0,45 A dan 5 × 10⁻⁵ m" },
+        { key: "E", text: "4,5 × 10⁻² A dan 5 × 10⁻⁷ m" }
+      ],
+      correct: ["B"],
+      explanation: "450 mA = 450 × 10⁻³ A = 0,45 A. 500 nm = 500 × 10⁻⁹ m = 5 × 10² × 10⁻⁹ m = 5 × 10⁻⁷ m."
+      },
+      {
+      id: 18,
+      type: "tf",
+      topic: "4. Konversi Satuan Besaran Pokok",
+      text: "Tentukan apakah setiap pernyataan konversi satuan besaran pokok ke dalam Sistem Internasional (SI) berikut BENAR atau SALAH!",
+      statements: [
+        { text: "1. Massa muatan truk sebesar 0,5 ton setara dengan 500 kg dalam satuan SI.", answer: true },
+        { text: "2. Selang waktu 36 menit setara dengan 2.160 sekon dalam satuan SI.", answer: true },
+        { text: "3. Titik didih air 100 °C setara dengan 273 Kelvin dalam satuan SI.", answer: false }
+      ],
+      explanation: "Pernyataan 1 Benar (1 ton = 1.000 kg, sehingga 0,5 ton = 500 kg). Pernyataan 2 Benar (36 × 60 s = 2.160 s). Pernyataan 3 Salah karena 100 °C + 273 = 373 K (273 K adalah 0 °C)."
+      },
+      {
+      id: 19,
+      type: "single",
+      topic: "5. Ketidakpastian Pengukuran Tunggal dan Berulang",
+      text: "Seorang siswa mengukur panjang pensil satu kali menggunakan mistar berskala terkecil 1 mm dan terbaca tepat pada angka 12,4 cm. Penulisan hasil pengukuran tunggal beserta ketidakpastian mutlaknya yang paling tepat adalah ....",
+      options: [
+        { key: "A", text: "(12,4 ± 0,1) cm" },
+        { key: "B", text: "(12,4 ± 0,05) cm" },
+        { key: "C", text: "(12,40 ± 0,05) cm" },
+        { key: "D", text: "(12,40 ± 0,5) cm" },
+        { key: "E", text: "(12,4 ± 0,5) cm" }
+      ],
+      correct: ["C"],
+      explanation: "Nilai skala terkecil (nst) mistar = 1 mm = 0,1 cm. Ketidakpastian pengukuran tunggal Δx = ½ × nst = ½ × 0,1 cm = 0,05 cm (2 desimal). Jumlah angka di belakang koma hasil ukur (x₀) harus sama dengan Δx, sehingga ditulis (12,40 ± 0,05) cm."
+      },
+      {
+      id: 20,
+      type: "single",
+      topic: "5. Ketidakpastian Pengukuran Tunggal dan Berulang",
+      text: "Diameter sebuah kawat tembaga diukur tunggal menggunakan mikrometer sekrup dengan nilai skala terkecil 0,01 mm dan terbaca 4,32 mm. Pelaporan hasil pengukuran yang benar adalah ....",
+      options: [
+        { key: "A", text: "(4,32 ± 0,01) mm" },
+        { key: "B", text: "(4,32 ± 0,005) mm" },
+        { key: "C", text: "(4,320 ± 0,005) mm" },
+        { key: "D", text: "(4,320 ± 0,05) mm" },
+        { key: "E", text: "(4,3 ± 0,005) mm" }
+      ],
+      correct: ["C"],
+      explanation: "Mikrometer sekrup memiliki nst = 0,01 mm, sehingga ketidakpastian mutlak Δx = ½ × 0,01 mm = 0,005 mm (3 desimal). Maka x₀ disesuaikan menjadi 3 angka di belakang koma: (4,320 ± 0,005) mm."
+      },
+      {
+      id: 21,
+      type: "single",
+      topic: "5. Ketidakpastian Pengukuran Tunggal dan Berulang",
+      text: "Pengukuran panjang sebatang logam dilakukan secara berulang sebanyak 5 kali dengan hasil: 11,9 cm; 12,5 cm; 12,1 cm; 12,3 cm; dan 12,2 cm. Hasil pengukuran berulang tersebut (x̄ ± Δx) adalah ....",
+      options: [
+        { key: "A", text: "(12,2 ± 0,1) cm" },
+        { key: "B", text: "(12,2 ± 0,2) cm" },
+        { key: "C", text: "(12,2 ± 0,5) cm" },
+        { key: "D", text: "(12,1 ± 0,1) cm" },
+        { key: "E", text: "(12,2 ± 0,05) cm" }
+      ],
+      correct: ["A"],
+      explanation: "Rata-rata x̄ = (11,9 + 12,5 + 12,1 + 12,3 + 12,2)/5 = 61,0/5 = 12,2 cm. Jumlah kuadrat selisih terhadap rata-rata ∑(xᵢ - x̄)² = (-0,3)² + (0,3)² + (-0,1)² + (0,1)² + 0² = 0,20. Menggunakan rumus ketidakpastian pengukuran berulang: Δx = (1/N)√[(N∑xᵢ² - (∑xᵢ)²)/(N-1)] = (1/5)√[1,00 / 4] = (1/5)(0,5) = 0,1 cm. Jadi hasilnya (12,2 ± 0,1) cm."
+      },
+      {
+      id: 22,
+      type: "multi",
+      topic: "5. Ketidakpastian Pengukuran Tunggal dan Berulang",
+      text: "Perhatikan pernyataan mengenai pengukuran tunggal dan pengukuran berulang berikut! Pilihlah semua pernyataan yang BENAR.",
+      options: [
+        { key: "A", text: "Ketidakpastian mutlak pengukuran tunggal pada alat ukur analog umumnya diambil sebesar setengah dari nilai skala terkecil (½ × nst)." },
+        { key: "B", text: "Pengukuran berulang dilakukan untuk memperkecil pengaruh kesalahan acak sehingga hasil ukur mendekati nilai sebenarnya." },
+        { key: "C", text: "Ketidakpastian pada pengukuran berulang dihitung menggunakan simpangan baku nilai rata-rata sampel." },
+        { key: "D", text: "Pengukuran tunggal selalu menghasilkan ketelitian yang lebih tinggi dibandingkan pengukuran berulang." },
+        { key: "E", text: "Pada pelaporan (x ± Δx), jumlah angka di belakang koma pada x harus disamakan dengan jumlah angka di belakang koma pada Δx." }
+      ],
+      correct: ["A", "B", "C", "E"],
+      explanation: "Pernyataan A, B, C, dan E benar sesuai kaidah metrologi fisika. Pernyataan D salah karena pengukuran berulang justru meningkatkan keandalan dan mengurangi kesalahan acak dibandingkan pengukuran tunggal."
+      },
+      {
+      id: 23,
+      type: "single",
+      topic: "6. Ketidakpastian Relatif",
+      text: "Hasil pengukuran panjang sebuah balok dilaporkan sebagai (25,0 ± 0,5) cm. Besar ketidakpastian relatif dari pengukuran tersebut adalah ....",
+      options: [
+        { key: "A", text: "0,2%" },
+        { key: "B", text: "0,5%" },
+        { key: "C", text: "2,0%" },
+        { key: "D", text: "5,0%" },
+        { key: "E", text: "20%" }
+      ],
+      correct: ["C"],
+      explanation: "Ketidakpastian relatif KR = (Δx / x₀) × 100% = (0,5 / 25,0) × 100% = 0,02 × 100% = 2,0%."
+      },
+      {
+      id: 24,
+      type: "single",
+      topic: "6. Ketidakpastian Relatif",
+      text: "Suatu pengukuran berulang menghasilkan nilai rata-rata 8,00 s dan ketidakpastian mutlak 0,08 s. Berdasarkan nilai ketidakpastian relatifnya, hasil pengukuran tersebut berhak dilaporkan dengan ....",
+      options: [
+        { key: "A", text: "1 angka penting" },
+        { key: "B", text: "2 angka penting" },
+        { key: "C", text: "3 angka penting" },
+        { key: "D", text: "4 angka penting" },
+        { key: "E", text: "5 angka penting" }
+      ],
+      correct: ["C"],
+      explanation: "KR = (0,08 / 8,00) × 100% = 1%. Aturan pelaporan pengukuran berulang: KR sekitar 10% berhak atas 2 AP, KR sekitar 1% berhak atas 3 AP, dan KR sekitar 0,1% berhak atas 4 AP. Karena KR = 1%, hasil berhak dilaporkan dengan 3 angka penting."
+      },
+      {
+      id: 25,
+      type: "single",
+      topic: "6. Ketidakpastian Relatif",
+      text: "Siswa A melaporkan hasil pengukuran (50,0 ± 0,5) cm, sedangkan siswa B melaporkan (10,0 ± 0,2) cm. Pernyataan yang tepat mengenai ketelitian kedua pengukuran tersebut adalah ....",
+      options: [
+        { key: "A", text: "Pengukuran siswa B lebih teliti karena ketidakpastian mutlaknya lebih kecil (0,2 cm < 0,5 cm)." },
+        { key: "B", text: "Pengukuran siswa A lebih teliti karena ketidakpastian relatifnya lebih kecil (1% < 2%)." },
+        { key: "C", text: "Kedua pengukuran memiliki ketelitian yang sama karena sama-sama memiliki 3 angka penting." },
+        { key: "D", text: "Pengukuran siswa B lebih teliti karena ketidakpastian relatifnya 0,2%." },
+        { key: "E", text: "Pengukuran siswa A kurang teliti karena nilai terukurnya lebih besar." }
+      ],
+      correct: ["B"],
+      explanation: "Tingkat ketelitian ditentukan oleh ketidakpastian relatif (KR). KR siswa A = (0,5 / 50,0) × 100% = 1%, sedangkan KR siswa B = (0,2 / 10,0) × 100% = 2%. Karena KR siswa A lebih kecil, pengukuran siswa A lebih teliti."
+      },
+      {
+      id: 26,
+      type: "single",
+      topic: "7. Ketelitian (Akurasi atau Presisi)",
+      text: "Sebuah anak timbangan standar memiliki massa sebenarnya 50,0 g. Tiga kelompok siswa menimbang anak timbangan tersebut masing-masing 4 kali:\n• Kelompok 1: 49,9 g; 50,1 g; 50,0 g; 50,0 g\n• Kelompok 2: 48,2 g; 48,1 g; 48,2 g; 48,2 g\n• Kelompok 3: 47,5 g; 52,4 g; 48,9 g; 51,2 g\nKesimpulan yang tepat mengenai akurasi dan presisi ketiga kelompok tersebut adalah ....",
+      options: [
+        { key: "A", text: "Kelompok 1 presisi tetapi tidak akurat; Kelompok 2 akurat dan presisi." },
+        { key: "B", text: "Kelompok 1 akurat dan presisi; Kelompok 2 presisi tetapi tidak akurat." },
+        { key: "C", text: "Kelompok 2 akurat dan presisi; Kelompok 3 akurat dan presisi." },
+        { key: "D", text: "Kelompok 1 akurat tetapi tidak presisi; Kelompok 3 presisi tetapi tidak akurat." },
+        { key: "E", text: "Semua kelompok memiliki akurasi tinggi karena rata-ratanya mendekati 50,0 g." }
+      ],
+      correct: ["B"],
+      explanation: "Kelompok 1 datanya sangat rapat satu sama lain (presisi tinggi) sekaligus sangat dekat dengan nilai acuan 50,0 g (akurasi tinggi). Kelompok 2 datanya sangat konsisten di sekitar 48,2 g (presisi tinggi) namun menyimpang jauh dari 50,0 g (akurasi rendah). Kelompok 3 datanya menyebar acak (tidak presisi)."
+      },
+      {
+      id: 27,
+      type: "tf",
+      topic: "7. Ketelitian (Akurasi atau Presisi)",
+      text: "Tentukan apakah setiap pernyataan mengenai akurasi dan presisi dalam pengukuran fisika berikut BENAR atau SALAH!",
+      statements: [
+        { text: "1. Akurasi menunjukkan seberapa dekat hasil pengukuran dengan nilai sebenarnya atau nilai acuan yang diterima.", answer: true },
+        { text: "2. Presisi menunjukkan tingkat kedekatan atau konsistensi antarhasil pengukuran yang dilakukan berulang kali pada kondisi yang sama.", answer: true },
+        { text: "3. Kesalahan kalibrasi titik nol pada alat ukur terutama menurunkan tingkat presisi, bukan akurasi.", answer: false }
+      ],
+      explanation: "Pernyataan 1 dan 2 Benar sesuai definisi akurasi dan presisi. Pernyataan 3 Salah karena kesalahan kalibrasi (kesalahan sistematis) menggeser semua hasil ukur menjauhi nilai sebenarnya sehingga menurunkan akurasi, meskipun datanya tetap konsisten (presisi)."
+      },
+      {
+      id: 28,
+      type: "single",
+      topic: "7. Ketelitian (Akurasi atau Presisi)",
+      text: "Sebuah neraca digital mengalami pergeseran titik nol sebesar +0,2 g sebelum digunakan. Ketika benda bermassa asli 20,0 g ditimbang sebanyak 4 kali, neraca selalu menunjukkan angka 20,2 g; 20,2 g; 20,2 g; dan 20,2 g. Kondisi pengukuran tersebut menggambarkan ....",
+      options: [
+        { key: "A", text: "Akurasi tinggi dan presisi tinggi" },
+        { key: "B", text: "Akurasi rendah dan presisi rendah" },
+        { key: "C", text: "Akurasi tinggi dan presisi rendah" },
+        { key: "D", text: "Akurasi rendah dan presisi tinggi" },
+        { key: "E", text: "Tidak terjadi kesalahan sistematis maupun acak" }
+      ],
+      correct: ["D"],
+      explanation: "Angka 20,2 g selalu berulang secara identik sehingga presisinya tinggi. Namun, karena adanya kesalahan titik nol (+0,2 g), hasil ukur bergeser dari nilai sebenarnya 20,0 g sehingga akurasinya rendah."
+      },
+      {
+      id: 29,
+      type: "single",
+      topic: "9. Variabel",
+      text: "Seorang peserta didik melakukan eksperimen untuk menyelidiki pengaruh panjang tali terhadap periode ayunan bandul sederhana. Selama percobaan, massa beban bandul dibuat tetap 100 g dan sudut simpangan awal dijaga sebesar 10°. Variabel bebas, variabel terikat, dan variabel kontrol dalam eksperimen tersebut berturut-turut adalah ....",
+      options: [
+        { key: "A", text: "Periode ayunan; panjang tali; massa beban dan sudut simpangan" },
+        { key: "B", text: "Panjang tali; periode ayunan; massa beban dan sudut simpangan" },
+        { key: "C", text: "Massa beban; periode ayunan; panjang tali dan sudut simpangan" },
+        { key: "D", text: "Sudut simpangan; panjang tali; massa beban dan periode ayunan" },
+        { key: "E", text: "Panjang tali; massa beban; periode ayunan dan sudut simpangan" }
+      ],
+      correct: ["B"],
+      explanation: "Variabel bebas adalah faktor yang sengaja diubah-ubah oleh peneliti (panjang tali). Variabel terikat adalah besaran yang diukur sebagai akibat perubahan variabel bebas (periode ayunan). Variabel kontrol adalah faktor yang dijaga konstan agar tidak memengaruhi hasil (massa beban dan sudut simpangan)."
+      },
+      {
+      id: 30,
+      type: "multi",
+      topic: "9. Variabel",
+      text: "Dalam percobaan hukum II Newton pada bidang miring, seorang siswa mengubah-ubah sudut kemiringan bidang (15°, 30°, 45°) untuk mengukur besar percepatan balok yang meluncur, sementara massa balok dan jenis permukaan bidang dibuat sama. Pilihlah semua pernyataan yang BENAR mengenai variabel percobaan tersebut!",
+      options: [
+        { key: "A", text: "Sudut kemiringan bidang merupakan variabel bebas." },
+        { key: "B", text: "Percepatan balok merupakan variabel terikat." },
+        { key: "C", text: "Massa balok merupakan variabel kontrol." },
+        { key: "D", text: "Jenis permukaan bidang merupakan variabel terikat." },
+        { key: "E", text: "Jika massa balok ikut diubah-ubah bersamaan dengan sudut kemiringan, maka massa balok berubah menjadi variabel pengganggu/bebas kedua yang mengacaukan kesimpulan." }
+      ],
+      correct: ["A", "B", "C", "E"],
+      explanation: "Sudut kemiringan sengaja divariasikan (variabel bebas), percepatan balok diamati/diukur hasilnya (variabel terikat), dan massa balok serta kekasaran permukaan dijaga tetap (variabel kontrol). Jika massa balok ikut diubah bersamaan, pengaruh sudut kemiringan menjadi tidak murni terisolasi."
+      },
+      {
+      id: 31,
+      type: "single",
+      topic: "9. Variabel",
+      text: "Rina ingin menguji pengaruh luas penampang kawat terhadap hambatan listriknya. Pada percobaan pertama ia menggunakan kawat tembaga panjang 1 m berdiameter 0,5 mm, dan pada percobaan kedua ia menggunakan kawat besi panjang 2 m berdiameter 1,0 mm. Kelemahan utama rancangan eksperimen Rina adalah ....",
+      options: [
+        { key: "A", text: "Tidak memiliki variabel terikat yang dapat diukur dengan alat ukur listrik" },
+        { key: "B", text: "Terlalu banyak variabel kontrol yang dibuat konstan selama percobaan" },
+        { key: "C", text: "Tidak mengendalikan variabel kontrol (jenis bahan dan panjang kawat ikut diubah)" },
+        { key: "D", text: "Luas penampang kawat seharusnya dijadikan variabel kontrol" },
+        { key: "E", text: "Hambatan listrik tidak dipengaruhi oleh luas penampang kawat" }
+      ],
+      correct: ["C"],
+      explanation: "Untuk menguji pengaruh luas penampang (diameter) saja, jenis bahan (tembaga vs besi) dan panjang kawat (1 m vs 2 m) harus dijaga konstan sebagai variabel kontrol. Mengubah ketiganya sekaligus membuat hasil tidak valid."
+      },
+      {
+      id: 32,
+      type: "single",
+      topic: "10. Eksperimen (Langkah Kerja)",
+      text: "Perhatikan tahapan kegiatan ilmiah berikut:\n(1) Melakukan pengukuran dan mencatat data pengamatan\n(2) Merumuskan masalah penelitian\n(3) Mengolah dan menganalisis data\n(4) Menyusun hipotesis\n(5) Menarik kesimpulan\n(6) Menentukan variabel dan merancang langkah kerja\nUrutan langkah metode ilmiah dalam eksperimen fisika yang sistematis adalah ....",
+      options: [
+        { key: "A", text: "(2) – (4) – (6) – (1) – (3) – (5)" },
+        { key: "B", text: "(4) – (2) – (6) – (1) – (3) – (5)" },
+        { key: "C", text: "(2) – (6) – (4) – (1) – (5) – (3)" },
+        { key: "D", text: "(6) – (2) – (4) – (1) – (3) – (5)" },
+        { key: "E", text: "(2) – (4) – (1) – (6) – (3) – (5)" }
+      ],
+      correct: ["A"],
+      explanation: "Urutan baku metode ilmiah: merumuskan masalah (2) → menyusun hipotesis (4) → menentukan variabel & merancang percobaan (6) → mengambil data (1) → mengolah & menganalisis data (3) → menarik kesimpulan (5)."
+      },
+      {
+      id: 33,
+      type: "single",
+      topic: "10. Eksperimen (Nilai yang Dicari)",
+      text: "Dalam suatu eksperimen menentukan konstanta pegas (k), siswa menggantungkan beban bermassa 0,20 kg (g = 10 m/s²) sehingga pegas bertambah panjang sebesar 4,0 cm. Nilai konstanta pegas yang dicari dari data percobaan tersebut adalah ....",
+      options: [
+        { key: "A", text: "0,05 N/m" },
+        { key: "B", text: "0,50 N/m" },
+        { key: "C", text: "5,0 N/m" },
+        { key: "D", text: "50 N/m" },
+        { key: "E", text: "500 N/m" }
+      ],
+      correct: ["D"],
+      explanation: "Gaya tarik F = m × g = 0,20 kg × 10 m/s² = 2,0 N. Pertambahan panjang Δx = 4,0 cm = 0,04 m. Nilai yang dicari adalah konstanta pegas k = F / Δx = 2,0 N / 0,04 m = 50 N/m."
+      },
+      {
+      id: 34,
+      type: "single",
+      topic: "10. Eksperimen (Cara Penulisan Hasil Penelitian / Data)",
+      text: "Dalam menyajikan hasil penelitian ke dalam bentuk tabel dan grafik hubungan antarvariabel, kaidah penulisan ilmiah yang paling tepat adalah ....",
+      options: [
+        { key: "A", text: "Menuliskan satuan pengukuran pada setiap sel angka di dalam tabel agar lebih jelas" },
+        { key: "B", text: "Menuliskan nama besaran beserta satuannya cukup pada kepala (header) kolom tabel, dan menempatkan variabel bebas pada sumbu horizontal (sumbu-X) grafik" },
+        { key: "C", text: "Menempatkan variabel terikat pada sumbu-X grafik dan variabel bebas pada sumbu-Y grafik" },
+        { key: "D", text: "Menghapus data yang menyimpang sedikit dari tren tanpa mencatatnya di laporan" },
+        { key: "E", text: "Menggunakan satuan tidak baku seperti jengkal atau hasta pada tabel laporan akhir" }
+      ],
+      correct: ["B"],
+      explanation: "Menurut tata cara penulisan data ilmiah, nama besaran dan satuan SI (serta ketidakpastian jika ada) dicantumkan pada header kolom sehingga isi sel cukup berupa angka. Pada grafik, variabel bebas diletakkan pada sumbu-X dan variabel terikat pada sumbu-Y."
+      },
+      {
+      id: 35,
+      type: "tf",
+      topic: "10. Eksperimen (Cara Penulisan Hasil Penelitian / Data)",
+      text: "Tentukan apakah setiap pernyataan mengenai eksperimen dan cara penulisan hasil penelitian berikut BENAR atau SALAH!",
+      statements: [
+        { text: "1. Pada tabel data hasil eksperimen, satuan besaran cukup dituliskan satu kali pada kepala kolom (misalnya: Panjang Tali (m)), tidak perlu ditulis ulang di tiap baris angka.", answer: true },
+        { text: "2. Dalam membuat grafik hasil percobaan, variabel bebas ditempatkan pada sumbu vertikal (sumbu-Y) sedangkan variabel terikat pada sumbu horizontal (sumbu-X).", answer: false },
+        { text: "3. Apabila hasil analisis data eksperimen ternyata tidak mendukung hipotesis awal, peneliti tetap wajib melaporkan data apa adanya secara jujur.", answer: true }
+      ],
+      explanation: "Pernyataan 1 Benar (efisiensi dan kerapian tabel ilmiah). Pernyataan 2 Salah karena variabel bebas berada di sumbu-X (horizontal) dan variabel terikat di sumbu-Y (vertikal). Pernyataan 3 Benar sesuai prinsip kejujuran ilmiah (integritas data)."
+      },
+      {
+      id: 36,
+      type: "single",
+      topic: "11. Bagian-Bagian Alat Ukur (Nama, Cara Pakai, dan Fungsinya)",
+      text: "Perhatikan bagian-bagian jangka sorong berikut:\n(1) Rahang dalam (rahang atas)\n(2) Rahang luar (rahang bawah)\n(3) Tangkai ukur kedalaman (depth probe)\n(4) Sekrup pengunci\nJika seorang siswa ingin mengukur diameter bagian dalam sebuah cincin dan kedalaman sebuah tabung reaksi kecil, pasangan bagian jangka sorong yang digunakan secara berurutan adalah ....",
+      options: [
+        { key: "A", text: "(2) dan (3)" },
+        { key: "B", text: "(1) dan (3)" },
+        { key: "C", text: "(1) dan (4)" },
+        { key: "D", text: "(2) dan (4)" },
+        { key: "E", text: "(3) dan (1)" }
+      ],
+      correct: ["B"],
+      explanation: "Rahang dalam (1) digunakan untuk mengukur diameter dalam rongga/cincin; rahang luar (2) untuk diameter luar/tebal; tangkai ukur kedalaman (3) untuk kedalaman lubang/tabung; dan sekrup pengunci (4) untuk mengunci skala agar tidak bergeser saat dibaca."
+      },
+      {
+      id: 37,
+      type: "single",
+      topic: "11. Bagian-Bagian Alat Ukur (Nama, Cara Pakai, dan Fungsinya)",
+      text: "Saat mengukur diameter luar sebuah kelereng menggunakan jangka sorong (ketelitian 0,01 cm), angka nol pada skala nonius berada tepat di sebelah kanan garis 2,4 cm pada skala utama, dan garis ke-6 pada skala nonius berimpit lurus dengan salah satu garis skala utama. Langkah akhir sebelum membaca skala serta hasil pengukurannya yang benar adalah ....",
+      options: [
+        { key: "A", text: "Menekan rahang sekuat tenaga; hasil 2,46 cm" },
+        { key: "B", text: "Mengunci sekrup pengunci terlebih dahulu; hasil 2,46 cm" },
+        { key: "C", text: "Menggeser rahang buka sedikit; hasil 2,06 cm" },
+        { key: "D", text: "Memutar ratchet knob; hasil 2,46 mm" },
+        { key: "E", text: "Mengunci sekrup pengunci terlebih dahulu; hasil 2,64 cm" }
+      ],
+      correct: ["B"],
+      explanation: "Sebelum membaca skala jangka sorong, sekrup pengunci diputar agar posisi rahang tidak bergeser. Skala utama = 2,4 cm; skala nonius = 6 × 0,01 cm = 0,06 cm. Total = 2,4 + 0,06 = 2,46 cm."
+      },
+      {
+      id: 38,
+      type: "single",
+      topic: "11. Bagian-Bagian Alat Ukur (Nama, Cara Pakai, dan Fungsinya)",
+      text: "Pada mikrometer sekrup terdapat bagian ujung pemutar kecil berbunyi klik yang disebut ratchet knob (roda bergigi). Fungsi utama bagian tersebut saat melakukan pengukuran adalah ....",
+      options: [
+        { key: "A", text: "Mengunci poros geser agar skala tidak berubah saat dibaca" },
+        { key: "B", text: "Menahan benda kerja agar tidak terjatuh dari poros tetap (anvil)" },
+        { key: "C", text: "Memutar poros geser hingga menyentuh benda dengan tekanan konstan dan lembut sehingga tidak merusak benda maupun menggeser kalibrasi" },
+        { key: "D", text: "Mengatur titik nol skala nonius sebelum alat digunakan" },
+        { key: "E", text: "Membaca nilai ketelitian skala utama dalam satuan milimeter" }
+      ],
+      correct: ["C"],
+      explanation: "Ratchet knob (pemutar halus) berfungsi menggerakkan spindle (poros geser) secara perlahan hingga menyentuh permukaan benda dengan tekanan standar (ditandai bunyi 'klik'), mencegah penekanan berlebih yang merusak benda atau ulir mikrometer."
+      },
+      {
+      id: 39,
+      type: "multi",
+      topic: "11. Bagian-Bagian Alat Ukur (Nama, Cara Pakai, dan Fungsinya)",
+      text: "Ketebalan sebuah pelat kaca diukur dengan mikrometer sekrup (ketelitian 0,01 mm). Skala utama menunjukkan garis 4,5 mm dan garis pada selubung putar (thimble) yang berimpit dengan garis horizontal skala utama adalah angka 28. Pilihlah semua pernyataan yang BENAR terkait cara pakai dan hasil pengukuran tersebut!",
+      options: [
+        { key: "A", text: "Hasil pembacaan skala mikrometer sekrup tersebut adalah 4,78 mm." },
+        { key: "B", text: "Penulisan pelaporan pengukuran tunggal lengkap beserta ketidakpastiannya adalah (4,780 ± 0,005) mm." },
+        { key: "C", text: "Ketika benda sudah hampir terjepit di antara anvil dan spindle, pemutaran harus dilanjutkan menggunakan ratchet knob hingga berbunyi klik." },
+        { key: "D", text: "Hasil pembacaan skala mikrometer sekrup tersebut adalah 4,528 mm." },
+        { key: "E", text: "Pengunci (lock nut) sebaiknya dikunci sebelum membaca skala agar thimble tidak ikut berputar." }
+      ],
+      correct: ["A", "B", "C", "E"],
+      explanation: "Skala utama = 4,50 mm; skala nonius = 28 × 0,01 mm = 0,28 mm; jumlah = 4,78 mm (A benar, D salah). Karena Δx = 0,005 mm (3 desimal), pelaporannya menjadi (4,780 ± 0,005) mm (B benar). Menggunakan ratchet knob saat hampir menyentuh benda (C) dan mengunci lock nut sebelum membaca skala (E) adalah prosedur penggunaan yang tepat."
+      },
+      {
+      id: 40,
+      type: "tf",
+      topic: "11. Bagian-Bagian Alat Ukur (Nama, Cara Pakai, dan Fungsinya)",
+      text: "Tentukan apakah setiap pernyataan mengenai bagian, fungsi, dan cara pakai alat ukur fisika berikut BENAR atau SALAH!",
+      statements: [
+        { text: "1. Sebelum menimbang menggunakan Neraca Ohauss tiga lengan, semua anting pemberat harus berada di angka nol dan sekrup kalibrasi diatur hingga garis kesetimbangan sejajar titik nol.", answer: true },
+        { text: "2. Tombol reset pada stopwatch berfungsi untuk menghentikan sementara penghitungan waktu tanpa menghapus angka yang sedang tampil di layar.", answer: false },
+        { text: "3. Pengukuran ketebalan selembar kertas HVS paling tepat dilakukan menggunakan mikrometer sekrup dibandingkan mistar karena ketelitiannya mencapai 0,01 mm.", answer: true }
+      ],
+      explanation: "Pernyataan 1 Benar (prosedur kalibrasi nol Neraca Ohauss). Pernyataan 2 Salah karena tombol yang menghentikan sementara adalah tombol stop/pause, sedangkan reset mengembalikan penunjuk waktu ke nol. Pernyataan 3 Benar karena kertas HVS memiliki ketebalan sekitar 0,08–0,10 mm yang hanya dapat terbaca teliti oleh mikrometer sekrup (nst 0,01 mm)."
+      }
+    ]
+    },
+    bahasa_inggris: {
+  "id":"bahasa_inggris",
+  "code":"MAPEL 03 // ENGLISH CBT",
+  "name":"Bahasa Inggris (Reading & Text Types)",
+  "subtitle":"ASAS Bahasa Inggris • Kelas X",
+  "durationMinutes":60,
+  "groupByParenthesis":false,
+  "questions":[
+    {"id":1,"type":"single","topic":"Procedure Text","passageId":"P1","text":"What is the main communicative purpose of the text?","options":[{"key":"A","text":"To describe different types of organic kitchen waste"},{"key":"B","text":"To explain the step-by-step process of turning kitchen scraps into compost"},{"key":"C","text":"To persuade readers to stop buying chemical garden fertilizers"},{"key":"D","text":"To retell the writer's experience building a backyard garden"},{"key":"E","text":"To compare indoor and outdoor composting methods"}],"correct":["B"],"explanation":"Procedure text bertujuan menjelaskan langkah-langkah berurutan untuk membuat atau melakukan sesuatu—dalam hal ini mengubah sisa dapur menjadi kompos."},
+    {"id":2,"type":"single","topic":"Procedure Text","passageId":"P1","text":"Based on the text, why should you stir the compost pile once a week?","options":[{"key":"A","text":"To prevent dry leaves from blowing out of the plastic bin"},{"key":"B","text":"To cool down the soil when placed under direct sunlight"},{"key":"C","text":"To supply oxygen that accelerates the decomposition process"},{"key":"D","text":"To drain excess water from the bottom of the container"},{"key":"E","text":"To separate fruit peels from shredded cardboard"}],"correct":["C"],"explanation":"Langkah ke-6 menyebutkan secara eksplisit: \"Stir the pile once a week with a garden fork to provide oxygen and speed up decomposition.\""},
+    {"id":3,"type":"multi","topic":"Procedure Text","passageId":"P1","text":"Read the statements based on the compost procedure and select ALL correct statements:","options":[{"key":"A","text":"The compost bin should be placed under direct sunlight all day."},{"key":"B","text":"Garden soil is added to bring beneficial microorganisms into the pile."},{"key":"C","text":"The compost mixture must be kept soaking wet at all times."},{"key":"D","text":"Dry leaves and shredded cardboard belong to the brown materials category."}],"correct":["B","D"],"explanation":"Pernyataan (2) sesuai Step 4 (\"introduce helpful microbes\") dan pernyataan (4) sesuai bagian Materials (\"Dry leaves or shredded cardboard (brown materials)\"). Pernyataan (1) salah karena harus di tempat teduh (shaded), dan (3) salah karena harus lembap seperti spons, bukan basah kuyup (not soaking wet)."},
+    {"id":4,"type":"single","topic":"Procedure Text","passageId":"P1","text":"Look at Step 5: \"Spray lightly with water until the mixture feels like a damp sponge, not soaking wet.\" What is the grammatical form and function of the word \"Spray\" in that sentence?","options":[{"key":"A","text":"A gerund acting as the subject of the sentence"},{"key":"B","text":"An imperative verb (V1) used to give a direct instruction"},{"key":"C","text":"A past participle describing the condition of the water"},{"key":"D","text":"A modal auxiliary expressing polite permission"},{"key":"E","text":"A noun referring to a gardening tool"}],"correct":["B"],"explanation":"Ciri kebahasaan utama Procedure Text adalah penggunaan kalimat perintah (imperative sentence) yang diawali kata kerja dasar (Verb 1) seperti \"Spray\"."},
+    {"id":5,"type":"tf","topic":"Procedure Text","passageId":"P1","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"Adding meat bones and dairy products is recommended in the materials list to enrich the green materials.","answer":false}],"explanation":"Salah (False). Daftar Materials hanya mencantumkan fruit peels, vegetable scraps, dan coffee grounds sebagai green materials—tidak ada tulang daging maupun produk susu."},
+    {"id":6,"type":"single","topic":"Procedure Text","passageId":"P2","text":"What should a user do immediately after verifying their current password?","options":[{"key":"A","text":"Download backup recovery codes to a flash drive"},{"key":"B","text":"Open the 'Security' tab in account settings"},{"key":"C","text":"Enter a six-digit verification code from their phone"},{"key":"D","text":"Select a preferred verification method like an authenticator app or SMS"},{"key":"E","text":"Sign out of all connected devices"}],"correct":["D"],"explanation":"Setelah \"Next, enter your current password to verify your identity\", langkah berikutnya adalah \"Then, choose your preferred verification method, such as an authenticator app or SMS code.\""},
+    {"id":7,"type":"single","topic":"Procedure Text","passageId":"P2","text":"What does the pronoun \"it\" in the opening sentence (\"...so hackers cannot access it with a password alone\") refer to?","options":[{"key":"A","text":"Two-factor authentication"},{"key":"B","text":"Your email account"},{"key":"C","text":"An extra layer of security"},{"key":"D","text":"An authenticator app"},{"key":"E","text":"Your current password"}],"correct":["B"],"explanation":"Kata ganti \"it\" merujuk kembali pada frasa benda tunggal sebelumnya, yaitu \"your email account\"."},
+    {"id":8,"type":"multi","topic":"Procedure Text","passageId":"P2","text":"Select ALL correct statements about the 2FA setup text:","options":[{"key":"A","text":"Words like \"First\", \"Next\", \"Then\", and \"Finally\" function as temporal conjunctions."},{"key":"B","text":"Backup recovery codes are useful when the user loses access to their phone."},{"key":"C","text":"Two-factor authentication eliminates the need to have an email password."},{"key":"D","text":"Users confirm the setup by entering a four-digit PIN."}],"correct":["A","B"],"explanation":"Pernyataan (1) benar karena konjungsi urutan waktu (temporal conjunctions) dipakai untuk mengurutkan instruksi, dan (2) benar sesuai kalimat terakhir teks. Pernyataan (3) salah karena password tetap dipakai, dan (4) salah karena kodenya 6 digit (six-digit code)."},
+    {"id":9,"type":"single","topic":"Procedure Text","passageId":"P2","text":"Which word is closest in meaning to \"verify\" in the sentence \"Next, enter your current password to verify your identity\"?","options":[{"key":"A","text":"Conceal"},{"key":"B","text":"Confirm"},{"key":"C","text":"Delete"},{"key":"D","text":"Postpone"},{"key":"E","text":"Question"}],"correct":["B"],"explanation":"\"Verify\" berarti memverifikasi atau memastikan kebenaran/keaslian identitas, yang bersinonim dengan \"confirm\"."},
+    {"id":10,"type":"tf","topic":"Procedure Text","passageId":"P2","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"Users are advised to save their backup recovery codes online in a public social media post for easy access.","answer":false}],"explanation":"Salah (False). Teks menyarankan menyimpan kode cadangan di tempat offline yang aman (\"in a safe offline place\"), bukan di media sosial publik."},
+    {"id":11,"type":"single","topic":"Descriptive Text","passageId":"D1","text":"What is the main focus of the first paragraph in the generic structure of this Descriptive Text?","options":[{"key":"A","text":"Identification: introducing the name, location, and general significance of the park"},{"key":"B","text":"Description: detailing the specific wildlife seen along the Sekonyer River"},{"key":"C","text":"Orientation: narrating a past trip to Central Kalimantan"},{"key":"D","text":"Complication: describing threats to the mangrove ecosystem"},{"key":"E","text":"Evaluation: critiquing the condition of traditional riverboats"}],"correct":["A"],"explanation":"Paragraf pertama Descriptive Text berfungsi sebagai Identification yang memperkenalkan objek (nama, lokasi di Kalimantan Tengah, luas, dan peran utamanya)."},
+    {"id":12,"type":"single","topic":"Descriptive Text","passageId":"D1","text":"According to the text, how do tourists normally travel through Tanjung Puting National Park?","options":[{"key":"A","text":"By hiking along paved jungle trails"},{"key":"B","text":"By riding a traditional wooden riverboat along the Sekonyer River"},{"key":"C","text":"By driving off-road vehicles through peat swamps"},{"key":"D","text":"By taking helicopter tours over the forest canopy"},{"key":"E","text":"By paddling solo canoes across coastal mangroves"}],"correct":["B"],"explanation":"Paragraf 2 menjelaskan wisatawan menjelajahi taman nasional menggunakan perahu kayu tradisional bernama 'klotok' menyusuri Sungai Sekonyer."},
+    {"id":13,"type":"multi","topic":"Descriptive Text","passageId":"D1","text":"Select ALL true statements based on the text \"Tanjung Puting National Park\":","options":[{"key":"A","text":"The Sekonyer River is described as having tea-colored water."},{"key":"B","text":"Tanjung Puting National Park spans less than 100,000 hectares."},{"key":"C","text":"Proboscis monkeys and hornbills can often be seen near the riverbanks."},{"key":"D","text":"The text predominantly uses Simple Present Tense to describe facts."}],"correct":["A","C","D"],"explanation":"Sungai Sekonyer berwarna seperti teh (1), bekantan & rangkong sering terlihat di tepi sungai (3), dan Descriptive Text menggunakan Simple Present Tense untuk menyatakan fakta (4). Pernyataan (2) salah karena luasnya lebih dari 400.000 hektare."},
+    {"id":14,"type":"single","topic":"Descriptive Text","passageId":"D1","text":"In the phrase \"emerge gracefully from the dense foliage\", what is the closest meaning of the word \"dense\"?","options":[{"key":"A","text":"Barren and dry"},{"key":"B","text":"Thick and crowded"},{"key":"C","text":"Fragile and thin"},{"key":"D","text":"Brightly colored"},{"key":"E","text":"Artificial and neat"}],"correct":["B"],"explanation":"\"Dense\" dalam konteks dedaunan hutan (\"dense foliage\") berarti lebat atau rimbun (\"thick and crowded\")."},
+    {"id":15,"type":"tf","topic":"Descriptive Text","passageId":"D1","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"Camp Leakey is a feeding station where visitors can observe rehabilitated orangutans.","answer":true}],"explanation":"Benar (True). Kalimat terakhir paragraf 2 menyebutkan bahwa di stasiun pemberian makan seperti Camp Leakey, orangutan rehabilitasi muncul dari balik dedaunan lebat."},
+    {"id":16,"type":"single","topic":"Descriptive Text","passageId":"D2","text":"What can be inferred about Coach Raka's personality during training sessions?","options":[{"key":"A","text":"He is impatient and easily frustrated by beginners"},{"key":"B","text":"He is patient and constructive when correcting his players"},{"key":"C","text":"He prefers letting players figure out techniques on their own"},{"key":"D","text":"He focuses solely on physical punishment after missed shots"},{"key":"E","text":"He avoids interacting with players once practice begins"}],"correct":["B"],"explanation":"Alih-alih berteriak saat pemain gagal menembak bola, ia dengan tenang mencontohkan gerakan kaki yang benar—menunjukkan sifat sabar dan membangun."},
+    {"id":17,"type":"single","topic":"Descriptive Text","passageId":"D2","text":"Which sentence from the text directly describes Coach Raka's physical appearance?","options":[{"key":"A","text":"Coach Raka has been training our school basketball team for five years, and every player deeply respects him."},{"key":"B","text":"He is a tall, athletic man in his early thirties with short curly hair, a sharp jawline, and an energetic posture."},{"key":"C","text":"During practice sessions, Coach Raka is disciplined yet encouraging."},{"key":"D","text":"Instead of shouting when a player misses a shot, he calmly demonstrates the proper footwork."},{"key":"E","text":"Off the court, he is approachable and humorous, often sharing inspiring stories."}],"correct":["B"],"explanation":"Kalimat tersebut memuat kata sifat deskriptif fisik (tall, athletic, early thirties, short curly hair, sharp jawline)."},
+    {"id":18,"type":"multi","topic":"Descriptive Text","passageId":"D2","text":"Select ALL accurate statements based on the text about Coach Raka:","options":[{"key":"A","text":"Coach Raka has coached the school basketball team for half a decade."},{"key":"B","text":"He is described as serious and unapproachable off the court."},{"key":"C","text":"The word \"approachable\" in paragraph 2 means friendly and easy to talk to."},{"key":"D","text":"Paragraph 1 introduces Coach Raka's role and physical traits."}],"correct":["A","C","D"],"explanation":"Lima tahun = half a decade (1), \"approachable\" berarti ramah/mudah diajak bicara (3), dan paragraf 1 mengenalkan peran serta ciri fisiknya (4). Pernyataan (2) salah karena di luar lapangan ia ramah dan humoris."},
+    {"id":19,"type":"single","topic":"Descriptive Text","passageId":"D2","text":"In the sentence \"often sharing inspiring stories about teamwork and perseverance\", what is the closest meaning of \"perseverance\"?","options":[{"key":"A","text":"Continued effort and determination despite difficulties"},{"key":"B","text":"Natural talent without the need for practice"},{"key":"C","text":"Strict obedience to competition rules"},{"key":"D","text":"Sudden luck during an important match"},{"key":"E","text":"Quietness and modesty after winning"}],"correct":["A"],"explanation":"\"Perseverance\" berarti kegigihan atau ketekunan terus-menerus meskipun menghadapi kesulitan."},
+    {"id":20,"type":"tf","topic":"Descriptive Text","passageId":"D2","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"Coach Raka tells stories about teamwork and perseverance while the players are resting on the bleachers.","answer":true}],"explanation":"Benar (True). Kalimat terakhir paragraf 2 menyatakan hal tersebut secara persis (\"while we rest on the bleachers\")."},
+    {"id":21,"type":"single","topic":"Recount Text","passageId":"R1","text":"What is the communicative purpose of the text?","options":[{"key":"A","text":"To explain how to build a coconut shell water filter"},{"key":"B","text":"To retell a past experience of winning a science fair despite a technical problem"},{"key":"C","text":"To describe the architecture of the Bandung exhibition auditorium"},{"key":"D","text":"To persuade students to join regional science competitions"},{"key":"E","text":"To entertain readers with a fictional story about young inventors"}],"correct":["B"],"explanation":"Recount text bertujuan menceritakan kembali pengalaman atau peristiwa nyata yang terjadi di masa lampau secara kronologis."},
+    {"id":22,"type":"single","topic":"Recount Text","passageId":"R1","text":"How did the team solve the technical problem with their water pump?","options":[{"key":"A","text":"They borrowed a spare pump from another school's booth"},{"key":"B","text":"They poured the muddy water manually without using the pump"},{"key":"C","text":"Farhan used a screwdriver to reconnect the loose wire before the judges arrived"},{"key":"D","text":"They asked the committee to delay their presentation by an hour"},{"key":"E","text":"Dina replaced the broken battery with a solar panel"}],"correct":["C"],"explanation":"Paragraf 2 menyebutkan Farhan segera mengambil obeng dan menyambungkan kembali rangkaian kabel yang longgar dua menit sebelum juri tiba."},
+    {"id":23,"type":"multi","topic":"Recount Text","passageId":"R1","text":"Select ALL correct statements based on \"Our Unforgettable Science Fair Victory\":","options":[{"key":"A","text":"The team prepared their prototype for three months prior to the competition."},{"key":"B","text":"The water pump broke down after the judges finished scoring their booth."},{"key":"C","text":"The final paragraph represents the \"Re-orientation\" containing the writer's reflection."},{"key":"D","text":"Verb forms such as \"arrived\", \"stopped\", and \"cheered\" show the use of Simple Past Tense."}],"correct":["A","C","D"],"explanation":"Persiapan 3 bulan (1), paragraf akhir berisi kesan/refleksi atau Re-orientation (3), dan kata kerja bentuk lampau V2 mencirikan Recount Text (4). Pernyataan (2) salah karena pompa mati sebelum juri tiba di meja mereka."},
+    {"id":24,"type":"single","topic":"Recount Text","passageId":"R1","text":"Look at the sentence from paragraph 2: \"While the judges were walking around the hall, our water pump suddenly stopped working due to a loose wire.\" Which tenses are combined in this sentence?","options":[{"key":"A","text":"Simple Present Tense and Present Continuous Tense"},{"key":"B","text":"Past Continuous Tense and Simple Past Tense"},{"key":"C","text":"Past Perfect Tense and Simple Future Tense"},{"key":"D","text":"Present Perfect Tense and Simple Past Tense"},{"key":"E","text":"Past Continuous Tense and Past Perfect Continuous Tense"}],"correct":["B"],"explanation":"\"Were walking\" adalah Past Continuous Tense (kejadian yang sedang berlangsung di masa lalu) yang disela oleh \"stopped\" dalam Simple Past Tense."},
+    {"id":25,"type":"tf","topic":"Recount Text","passageId":"R1","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"The team won second place at the Regional Youth Science Fair in Bandung.","answer":false}],"explanation":"Salah (False). Paragraf 3 menyatakan tim mereka diumumkan sebagai pemenang juara pertama (\"first-place winner\")."},
+    {"id":26,"type":"single","topic":"Recount Text","passageId":"R2","text":"Why did the writer and their cousin take the wrong trail?","options":[{"key":"A","text":"Because their offline map showed inaccurate coordinates"},{"key":"B","text":"Because thick fog suddenly reduced visibility on the trail"},{"key":"C","text":"Because they were trying to take a shortcut back to the basecamp"},{"key":"D","text":"Because heavy rain washed away the wooden trail signs"},{"key":"E","text":"Because it was already midnight and their flashlights died"}],"correct":["B"],"explanation":"Paragraf 2 menyebutkan kabut tebal tiba-tiba turun sehingga jarak pandang berkurang hingga hanya beberapa meter dan mereka salah mengambil jalur sempit."},
+    {"id":27,"type":"single","topic":"Recount Text","passageId":"R2","text":"What smart actions did the hikers take once they realized they were lost?","options":[{"key":"A","text":"They ran quickly down the slope to find a river"},{"key":"B","text":"They climbed a tall tree to look for the basecamp"},{"key":"C","text":"They stopped walking, checked their offline map, and blew emergency whistles"},{"key":"D","text":"They split up to search two different paths at once"},{"key":"E","text":"They lit a campfire to create smoke signals"}],"correct":["C"],"explanation":"Mereka langsung berhenti berjalan tanpa arah, memeriksa peta offline, dan meniup peluit darurat setiap beberapa menit."},
+    {"id":28,"type":"multi","topic":"Recount Text","passageId":"R2","text":"Select ALL true statements based on \"Getting Lost on Mount Papandayan\":","options":[{"key":"A","text":"The hiking trip took place two years ago in West Java."},{"key":"B","text":"A local park ranger rescued them twenty minutes after they blew their whistles."},{"key":"C","text":"The word \"startled\" in the final paragraph means surprised or slightly frightened."},{"key":"D","text":"Paragraph 1 functions as the \"Events\" section of the recount text."}],"correct":["A","B","C"],"explanation":"Pendakian terjadi dua tahun lalu di Garut, Jawa Barat (1), petugas taman nasional menyelamatkan mereka 20 menit kemudian (2), dan \"startled\" berarti terkejut/agak takut (3). Paragraf 1 adalah Orientation, bukan Events."},
+    {"id":29,"type":"single","topic":"Recount Text","passageId":"R2","text":"In the generic structure of \"Getting Lost on Mount Papandayan\", what is the role of the final paragraph (\"Although the incident startled us...\")?","options":[{"key":"A","text":"Orientation: introducing the characters and departure time"},{"key":"B","text":"Complication: presenting the peak conflict on the mountain"},{"key":"C","text":"Re-orientation: summarizing the writer's feelings and lesson learned from the event"},{"key":"D","text":"Resolution: describing how the ranger found them"},{"key":"E","text":"Identification: describing the geography of Mount Papandayan"}],"correct":["C"],"explanation":"Paragraf penutup Recount Text disebut Re-orientation yang berisi rangkuman perasaan penulis dan pelajaran yang dipetik."},
+    {"id":30,"type":"tf","topic":"Recount Text","passageId":"R2","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"At the end of the story, the writer regretted going to Mount Papandayan and decided never to hike again.","answer":false}],"explanation":"Salah (False). Penulis justru merasa sangat bersyukur (\"deeply grateful\") dan mengambil pelajaran untuk selalu membawa peluit dan peta offline saat mendaki."},
+    {"id":31,"type":"single","topic":"Narrative Text","passageId":"N1","text":"What is the main social function of the text above?","options":[{"key":"A","text":"To report historical facts about ancient kingdoms in West Java"},{"key":"B","text":"To entertain readers and teach a moral lesson through a traditional legend"},{"key":"C","text":"To explain the geological process of volcanic lake formation"},{"key":"D","text":"To describe the tourist facilities around Telaga Warna today"},{"key":"E","text":"To persuade readers to preserve traditional royal jewelry"}],"correct":["B"],"explanation":"Narrative Text (legenda) memiliki fungsi sosial menghibur pembaca (to entertain/amuse) sekaligus menyampaikan pesan moral."},
+    {"id":32,"type":"single","topic":"Narrative Text","passageId":"N1","text":"Based on the story, what triggered the crisis (Complication) at the princess's seventeenth birthday celebration?","options":[{"key":"A","text":"Thieves stole the royal gems before the ceremony began"},{"key":"B","text":"Princess Gilang Rukmini insulted the people's gift and threw the necklace down"},{"key":"C","text":"The king refused to accept gifts from poor villagers"},{"key":"D","text":"A heavy storm destroyed the palace decorations during the feast"},{"key":"E","text":"The princess ran away into the forest to avoid her birthday party"}],"correct":["B"],"explanation":"Konflik memuncak ketika Putri Gilang Rukmini berteriak membenci kalung pemberian rakyatnya dan membantingnya ke tanah."},
+    {"id":33,"type":"multi","topic":"Narrative Text","passageId":"N1","text":"Select ALL statements aligned with the text and Narrative Text features:","options":[{"key":"A","text":"Paragraph 1 serves as the \"Orientation\" introducing the characters, setting, and initial situation."},{"key":"B","text":"The princess threw the necklace away because it was made of cheap wooden beads."},{"key":"C","text":"Direct speech is used in paragraph 2 to show the princess's arrogant dialogue."},{"key":"D","text":"The moral value of the story is that arrogance and ingratitude lead to tragic consequences."}],"correct":["A","C","D"],"explanation":"Paragraf 1 adalah Orientation (1), terdapat kalimat langsung/direct speech (3), dan amanat cerita adalah kesombongan serta sikap tidak tahu berterima kasih membawa petaka (4). Pernyataan (2) salah karena kalung terbuat dari emas dan permata berharga."},
+    {"id":34,"type":"single","topic":"Narrative Text","passageId":"N1","text":"In the sentence \"The water rose rapidly, flooding the entire palace and forming a shimmering lake\", what is the closest meaning of the word \"shimmering\"?","options":[{"key":"A","text":"Dark and muddy"},{"key":"B","text":"Shining with a soft, trembling light"},{"key":"C","text":"Frozen solid"},{"key":"D","text":"Completely dry"},{"key":"E","text":"Loudly roaring"}],"correct":["B"],"explanation":"\"Shimmering\" berarti berkilauan atau memantulkan cahaya lembut yang bergetar di permukaan air."},
+    {"id":35,"type":"tf","topic":"Narrative Text","passageId":"N1","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"At the end of the story, Princess Gilang Rukmini apologized to her parents and rebuilt the Kingdom of Kutatanggeuhan.","answer":false}],"explanation":"Salah (False). Di akhir cerita, mata air menyembur dan menenggelamkan seluruh istana hingga membentuk danau Telaga Warna."},
+    {"id":36,"type":"single","topic":"Narrative Text","passageId":"N2","text":"Why did the heron refuse to eat the trout and silver carp in the morning?","options":[{"key":"A","text":"Because he was not feeling hungry until noon"},{"key":"B","text":"Because the river water was too deep and dangerous"},{"key":"C","text":"Because he arrogantly believed those fish were too small for him"},{"key":"D","text":"Because he preferred eating water snails over river fish"},{"key":"E","text":"Because the fish were swimming too fast to catch"}],"correct":["C"],"explanation":"Paragraf 1 menyebutkan bangau yang sombong memalingkan paruhnya karena menganggap ikan sungai biasa terlalu kecil bagi burung bermartabat tinggi sepertinya."},
+    {"id":37,"type":"single","topic":"Narrative Text","passageId":"N2","text":"In the sentence \"However, the proud heron turned his beak away from them\", what does the pronoun \"them\" refer to?","options":[{"key":"A","text":"His long legs"},{"key":"B","text":"Plump trout and silver carp"},{"key":"C","text":"Tiny water snails"},{"key":"D","text":"Crystal-clear rivers"},{"key":"E","text":"Riverbank pebbles"}],"correct":["B"],"explanation":"Kata ganti jamak \"them\" merujuk pada \"hundreds of plump trout and silver carp\" di kalimat sebelumnya."},
+    {"id":38,"type":"multi","topic":"Narrative Text","passageId":"N2","text":"Select ALL correct statements based on \"The Heron and the Fish\":","options":[{"key":"A","text":"The text is a fable because it features an animal character that teaches a moral lesson."},{"key":"B","text":"Past action verbs such as \"strolled\", \"swam\", and \"climbed\" are used throughout the story."},{"key":"C","text":"The trout and carp moved to deeper water because they were chased by crocodiles."},{"key":"D","text":"The final sentence functions as the \"Coda\" expressing the moral of the narrative."}],"correct":["A","B","D"],"explanation":"Cerita hewan bermoral disebut fable (1), menggunakan past action verbs (2), dan kalimat terakhir merupakan Coda berisi pesan moral (4). Pernyataan (3) salah karena ikan berenang ke air dalam akibat air menjadi hangat oleh matahari."},
+    {"id":39,"type":"single","topic":"Narrative Text","passageId":"N2","text":"What is the main moral message (Coda) of \"The Heron and the Fish\"?","options":[{"key":"A","text":"Always wake up early to catch the biggest fish"},{"key":"B","text":"Deep rivers are safer for small animals than shallow streams"},{"key":"C","text":"Be grateful for good opportunities instead of rejecting them out of pride"},{"key":"D","text":"Patience is useless when searching for food in warm weather"},{"key":"E","text":"Never share your breakfast with other birds along the riverbank"}],"correct":["C"],"explanation":"Kalimat penutup teks menegaskan bahwa menolak kesempatan baik karena kesombongan dapat membuat kita berakhir tanpa apa-apa."},
+    {"id":40,"type":"tf","topic":"Narrative Text","passageId":"N2","text":"Evaluate the following statement based on the reading passage:","statements":[{"text":"By noon, the heron managed to catch several large silver carp after wading into the deep water.","answer":false}],"explanation":"Salah (False). Saat tengah hari, tidak ada satu pun ikan trout atau carp yang tersisa dalam jangkauannya sehingga bangau itu terpaksa hanya memakan siput air kecil."}
+  ]
+}
+  };
+  /* =========================================================
+     3. STATE APLIKASI & PENGATURAN SIMULASI
+     ========================================================= */
+  const OPTION_LETTERS = ["A", "B", "C", "D", "E"];
+  const appSettings = {
+    shuffleQuestions: true,
+    shuffleOptions: true,
+    practiceMode: false,
+    timerEnabled: true
+  };
+  let activeSubjectKey = null;
+  let sessionQuestions = [];
+  let currentIdx = 0;
+  let userAnswers = {};
+  let checkedMap = {};
+  let raguMap = {};
+  let submitted = false;
+  let timeLeft = 90 * 60;
+  let elapsedSeconds = 0;
+  let timerInterval = null;
+  let fontSize = 16;
+  let reviewFilter = "all";
+  let completedScores = {};
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+  function getActiveSubject() {
+    return activeSubjectKey ? SUBJECTS[activeSubjectKey] : null;
+  }
+  function formatTime(secs) {
+    const m = String(Math.floor(secs / 60)).padStart(2, "0");
+    const s = String(secs % 60).padStart(2, "0");
+    return `${m}:${s}`;
+  }
+  function formatDurationHuman(totalSec) {
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    if (m === 0) return `${s} dtk`;
+    return `${m}m ${String(s).padStart(2, "0")}d`;
+  }
+  function toggleSetting(key) {
+    appSettings[key] = !appSettings[key];
+    renderPortal();
+  }
+  /* =========================================================
+     4. RENDER BERANDA PORTAL (MULTI-MAPEL + TOGGLE SETTINGS)
+     ========================================================= */
+  function renderPortal() {
+    clearInterval(timerInterval);
+    activeSubjectKey = null;
+    submitted = false;
+    document.getElementById("navSubtitle").textContent = "Portal ASAS Kelas X • Cyber CBT System";
+    document.getElementById("navRightControls").classList.add("hidden");
+    document.getElementById("bottomBar").classList.add("hidden");
+    document.getElementById("examView").classList.add("hidden");
+    document.getElementById("resultView").classList.add("hidden");
+    const portalDiv = document.getElementById("portalView");
+    portalDiv.classList.remove("hidden");
+    const cardsHTML = Object.values(SUBJECTS).map(subj => {
+    const prevScore = completedScores[subj.id];
+    return `
+      <div class="subject-card">
+      <div class="subject-meta">
+        <div class="subject-code">${subj.code}</div>
+        <div class="subject-name">${subj.name}</div>
+        <div class="subject-specs">
+        <span class="spec-pill">${subj.questions.length} Soal</span>
+        <span class="spec-pill">${appSettings.timerEnabled ? subj.durationMinutes + " Menit" : "Tanpa Batas Waktu"}</span>
+        <span class="spec-pill">PG • PG Kompleks • B/S</span>
+        ${prevScore !== undefined ? `<span class="spec-pill done">★ Nilai Terakhir: ${prevScore}</span>` : ""}
+        </div>
+      </div>
+      <button class="y2k-btn y2k-btn-aqua btn-start-subject" onclick="startSubject('${subj.id}')">
+        Mulai Ujian ➤
+      </button>
+      </div>
+    `;
+    }).join("");
+    portalDiv.innerHTML = `
+    <div class="y2k-window">
+      <div class="y2k-titlebar">
+      <span class="titlebar-text">✦ PORTAL_CBT_ASAS_2026.EXE</span>
+      <div class="win-dots">
+        <span class="win-dot">_</span>
+        <span class="win-dot">□</span>
+        <span class="win-dot close">×</span>
+      </div>
+      </div>
+      <div class="y2k-window-body">
+      <div class="portal-desktop-grid">
+        <div>
+        <div class="hero-banner">
+          <span class="y2k-eyebrow">◈ SIMULASI E-UJIAN INTERAKTIF</span>
+          <h1 class="portal-title">Pilih Mata Pelajaran ASAS Kelas X</h1>
+          <p class="portal-desc">
+          Atur preferensi simulasi (acak soal, acak opsi, mode latihan langsung bahas, & timer) lalu pilih paket ujian di samping.
+          </p>
+        </div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:800; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <span>⚙</span> PENGATURAN SIMULASI UJIAN
+        </div>
+        <div class="settings-grid">
+          <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Acak Urutan Soal</div>
+            <p class="setting-sub">Mengacak nomor urut soal otomatis seperti sistem e-Ujian asli.</p>
+          </div>
+          <button type="button" role="switch" aria-checked="${appSettings.shuffleQuestions}" class="y2k-switch" onclick="toggleSetting('shuffleQuestions')">
+            <span class="y2k-switch-thumb"></span>
+          </button>
+          </div>
+          <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Acak Pilihan Jawaban A–E</div>
+            <p class="setting-sub">Posisi opsi A, B, C, D, E diacak otomatis di setiap sesi pengerjaan.</p>
+          </div>
+          <button type="button" role="switch" aria-checked="${appSettings.shuffleOptions}" class="y2k-switch" onclick="toggleSetting('shuffleOptions')">
+            <span class="y2k-switch-thumb"></span>
+          </button>
+          </div>
+          <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">
+            <span>Mode Latihan (Langsung Bahas)</span>
+            <span class="mode-badge-pill ${appSettings.practiceMode ? "latihan" : ""}">
+              ${appSettings.practiceMode ? "MODE LATIHAN" : "MODE UJIAN"}
+            </span>
+            </div>
+            <p class="setting-sub">
+            ${appSettings.practiceMode
+              ? "Aktif: Cek benar/salah & pembahasan langsung tampil setelah menjawab."
+              : "Nonaktif: Simulasi ujian murni, nilai & pembahasan muncul di akhir."}
+            </p>
+          </div>
+          <button type="button" role="switch" aria-checked="${appSettings.practiceMode}" class="y2k-switch" onclick="toggleSetting('practiceMode')">
+            <span class="y2k-switch-thumb"></span>
+          </button>
+          </div>
+          <div class="setting-row">
+          <div class="setting-info">
+            <div class="setting-title">Timer Ujian Otomatis</div>
+            <p class="setting-sub">Hitung mundur otomatis sesuai durasi mapel (dapat dimatikan untuk latihan santai).</p>
+          </div>
+          <button type="button" role="switch" aria-checked="${appSettings.timerEnabled}" class="y2k-switch" onclick="toggleSetting('timerEnabled')">
+            <span class="y2k-switch-thumb"></span>
+          </button>
+          </div>
+        </div>
+        </div>
+        <div>
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11.5px; font-weight:800; color:#1E3A8A; margin-bottom:8px; display:flex; align-items:center; gap:6px;">
+          <span>◈</span> DAFTAR PAKET MATA PELAJARAN (3 MAPEL)
+        </div>
+        <div class="subject-list">
+          ${cardsHTML}
+        </div>
+        <div class="desktop-only" style="margin-top:14px;">
+          <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#1E3A8A; margin-bottom:6px;">
+          ⌨ SHORTCUT KEYBOARD LAPTOP / PC
+          </div>
+          <div class="kbd-bar">
+          <span class="kbd-item"><span class="kbd-chip">A</span>–<span class="kbd-chip">E</span> Pilih Opsi</span>
+          <span class="kbd-item"><span class="kbd-chip">←</span> <span class="kbd-chip">→</span> Pindah Nomor</span>
+          <span class="kbd-item"><span class="kbd-chip">R</span> Ragu-ragu</span>
+          <span class="kbd-item"><span class="kbd-chip">Enter</span> Cek PG Kompleks</span>
+          </div>
+        </div>
+        </div>
+      </div>
+      </div>
+    </div>
+    `;
+  }
+  /* =========================================================
+     5. MULAI UJIAN & TIMER ENGINE
+     ========================================================= */
+  function startTimer() {
+    clearInterval(timerInterval);
+    const badge = document.getElementById("timerDisplay");
+    badge.classList.remove("urgent");
+    if (!appSettings.timerEnabled) {
+    badge.textContent = "∞ Bebas";
+    timerInterval = setInterval(() => {
+      if (submitted || !activeSubjectKey) return;
+      elapsedSeconds++;
+    }, 1000);
+    return;
+    }
+    badge.textContent = formatTime(timeLeft);
+    timerInterval = setInterval(() => {
+    if (submitted || !activeSubjectKey) return;
+    elapsedSeconds++;
+    if (timeLeft > 0) {
+      timeLeft--;
+      badge.textContent = formatTime(timeLeft);
+      badge.classList.toggle("urgent", timeLeft <= 300);
+    } else {
+      clearInterval(timerInterval);
+      document.getElementById("timeUpModal").classList.add("open");
+    }
+    }, 1000);
+  }
+  function acknowledgeTimeUp() {
+    document.getElementById("timeUpModal").classList.remove("open");
+    finishExam();
+  }
+  function startSubject(subjKey) {
+    activeSubjectKey = subjKey;
+    const subj = getActiveSubject();
+    let prepared = subj.questions.map(q => {
+    const clonedQ = { ...q };
+    if (q.options) {
+      const baseOpts = q.options.map(o => ({ origKey: o.key, text: o.text }));
+      const arranged = appSettings.shuffleOptions ? shuffleArray(baseOpts) : baseOpts;
+      clonedQ.options = arranged.map((o, i) => ({
+      displayKey: OPTION_LETTERS[i],
+      origKey: o.origKey,
+      text: o.text
+      }));
+    }
+    return clonedQ;
+    });
+    if (appSettings.shuffleQuestions) {
+    prepared = shuffleArray(prepared);
+    }
+    sessionQuestions = prepared;
+    currentIdx = 0;
+    userAnswers = {};
+    checkedMap = {};
+    raguMap = {};
+    submitted = false;
+    timeLeft = subj.durationMinutes * 60;
+    elapsedSeconds = 0;
+    reviewFilter = "all";
+    document.getElementById("navSubtitle").textContent = subj.subtitle;
+    document.getElementById("miniTotal").textContent = sessionQuestions.length;
+    document.getElementById("portalView").classList.add("hidden");
+    document.getElementById("resultView").classList.add("hidden");
+    document.getElementById("examView").classList.remove("hidden");
+    document.getElementById("navRightControls").classList.remove("hidden");
+    document.getElementById("bottomBar").classList.remove("hidden");
+    renderCurrentQuestion();
+    startTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function backToPortal() {
+    renderPortal();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function setFontSize(px) {
+    fontSize = px;
+    document.documentElement.style.setProperty("--font-scale", px + "px");
+    renderCurrentQuestion();
+  }
+  function isAnswered(q) {
+    const ans = userAnswers[q.id];
+    if (!ans) return false;
+    if (q.type === "single" || q.type === "multi") return Array.isArray(ans) && ans.length > 0;
+    if (q.type === "tf") return Object.keys(ans).length === q.statements.length;
+    return false;
+  }
+  function getShortAnswerTag(q) {
+    const ans = userAnswers[q.id];
+    if (!ans) return "";
+    if ((q.type === "single" || q.type === "multi") && ans.length > 0) {
+    const displayLetters = ans
+      .map(origK => {
+      const found = q.options.find(o => o.origKey === origK);
+      return found ? found.displayKey : origK;
+      })
+      .sort();
+    return displayLetters.join(",");
+    }
+    if (q.type === "tf" && Object.keys(ans).length === q.statements.length) return "✓";
+    return "";
+  }
+  /* =========================================================
+     6. INTERAKSI JAWABAN & NAVIGASI SOAL
+     ========================================================= */
+  function selectSingle(qId, origKey) {
+    if (submitted) return;
+    if (appSettings.practiceMode && checkedMap[qId]) return;
+    userAnswers[qId] = [origKey];
+    if (appSettings.practiceMode) {
+    checkedMap[qId] = true;
+    }
+    renderCurrentQuestion();
+  }
+  function toggleMulti(qId, origKey) {
+    if (submitted) return;
+    if (appSettings.practiceMode && checkedMap[qId]) return;
+    const arr = Array.isArray(userAnswers[qId]) ? [...userAnswers[qId]] : [];
+    const idx = arr.indexOf(origKey);
+    if (idx >= 0) arr.splice(idx, 1);
+    else arr.push(origKey);
+    userAnswers[qId] = arr;
+    renderCurrentQuestion();
+  }
+  function confirmMultiPractice(qId) {
+    if (!userAnswers[qId] || userAnswers[qId].length === 0) return;
+    checkedMap[qId] = true;
+    renderCurrentQuestion();
+  }
+  function selectTF(qId, sIdx, val) {
+    if (submitted) return;
+    if (appSettings.practiceMode && checkedMap[qId]) return;
+    if (!userAnswers[qId] || Array.isArray(userAnswers[qId])) {
+    userAnswers[qId] = {};
+    }
+    userAnswers[qId][sIdx] = val;
+    const q = sessionQuestions.find(item => item.id === qId);
+    if (appSettings.practiceMode && q && Object.keys(userAnswers[qId]).length === q.statements.length) {
+    checkedMap[qId] = true;
+    }
+    renderCurrentQuestion();
+  }
+  function toggleRagu() {
+    if (submitted) return;
+    const q = sessionQuestions[currentIdx];
+    raguMap[q.id] = !raguMap[q.id];
+    updateHeaderAndBottom();
+  }
+  function prevQuestion() {
+    if (currentIdx > 0) {
+    currentIdx--;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
+  function nextQuestion() {
+    if (currentIdx < sessionQuestions.length - 1) {
+    currentIdx++;
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+    openConfirmModal();
+    }
+  }
+  function buildMatrixCellsHTML() {
+    return sessionQuestions.map((q, idx) => {
+    const answered = isAnswered(q);
+    const ragu = !!raguMap[q.id];
+    const tag = getShortAnswerTag(q);
+    let cls = "matrix-cell";
+    if (idx === currentIdx) cls += " current";
+    if (ragu) cls += " ragu";
+    else if (answered) cls += " answered";
+    return `
+      <button class="${cls}" onclick="jumpToQuestion(${idx})">
+      ${idx + 1}
+      ${tag ? `<span class="cell-ans-tag">${tag}</span>` : ""}
+      </button>
+    `;
+    }).join("");
+  }
+  function updateDesktopSidebar() {
+    const sbGrid = document.getElementById("desktopMatrixGrid");
+    if (!sbGrid) return;
+    const answeredCount = sessionQuestions.filter(isAnswered).length;
+    const raguCount = sessionQuestions.filter(q => !!raguMap[q.id]).length;
+    const unansweredCount = sessionQuestions.length - answeredCount;
+    const elAns = document.getElementById("sbStatAns");
+    const elRagu = document.getElementById("sbStatRagu");
+    const elUnans = document.getElementById("sbStatUnans");
+    if (elAns) elAns.textContent = answeredCount;
+    if (elRagu) elRagu.textContent = raguCount;
+    if (elUnans) elUnans.textContent = unansweredCount;
+    sbGrid.innerHTML = buildMatrixCellsHTML();
+  }
+  function updateHeaderAndBottom() {
+    const answeredCount = sessionQuestions.filter(isAnswered).length;
+    document.getElementById("miniCount").textContent = answeredCount;
+    const q = sessionQuestions[currentIdx];
+    const isRagu = !!raguMap[q.id];
+    const isLast = currentIdx === sessionQuestions.length - 1;
+    const btnRagu = document.getElementById("btnRagu");
+    btnRagu.classList.toggle("active", isRagu);
+    document.getElementById("raguIcon").textContent = isRagu ? "★" : "⚑";
+    document.getElementById("btnPrev").disabled = currentIdx === 0;
+    const btnNext = document.getElementById("btnNext");
+    if (isLast) {
+    btnNext.textContent = "Selesai & Nilai ✓";
+    btnNext.className = "y2k-btn y2k-btn-lime cbt-btn";
+    } else {
+    btnNext.textContent = "Berikutnya ›";
+    btnNext.className = "y2k-btn y2k-btn-aqua cbt-btn";
+    }
+    const dPrev = document.getElementById("deskBtnPrev");
+    const dRagu = document.getElementById("deskBtnRagu");
+    const dRaguIcon = document.getElementById("deskRaguIcon");
+    const dNext = document.getElementById("deskBtnNext");
+    if (dPrev) dPrev.disabled = currentIdx === 0;
+    if (dRagu) dRagu.classList.toggle("active", isRagu);
+    if (dRaguIcon) dRaguIcon.textContent = isRagu ? "★" : "⚑";
+    if (dNext) {
+    if (isLast) {
+      dNext.textContent = "Selesai & Nilai ✓";
+      dNext.className = "y2k-btn y2k-btn-lime cbt-btn";
+    } else {
+      dNext.textContent = "Berikutnya ›";
+      dNext.className = "y2k-btn y2k-btn-aqua cbt-btn";
+    }
+    }
+    updateDesktopSidebar();
+  }
+  function escapeHtml(str) {
+    return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+  }
+  function togglePassageBox(btn) {
+    const card = btn.closest(".passage-card");
+    if (!card) return;
+    const body = card.querySelector(".passage-body");
+    const pill = btn.querySelector(".passage-toggle-pill");
+    const isHidden = body.classList.toggle("hidden");
+    btn.classList.toggle("collapsed", isHidden);
+    if (pill) pill.textContent = isHidden ? "▼ Buka Teks" : "▲ Tutup";
+  }
+  function renderQuestionHTML(q, showFeedback, displayOrderNum) {
+    const ans = userAnswers[q.id];
+    const isLocked = showFeedback;
+    let jenisLabel = "Pilihan Ganda";
+    let hintLabel = "Pilih satu jawaban yang paling tepat.";
+    if (q.type === "multi") {
+    const countSel = Array.isArray(ans) ? ans.length : 0;
+    jenisLabel = `PG Kompleks (${countSel} dipilih)`;
+    hintLabel = "Pilih lebih dari satu jawaban yang benar.";
+    } else if (q.type === "tf") {
+    jenisLabel = "Benar / Salah";
+    hintLabel = "Klik lingkaran pada kolom Benar atau Salah untuk setiap pernyataan.";
+    }
+    let passageHTML = "";
+    if (q.passageId && ENGLISH_PASSAGES[q.passageId]) {
+    const psg = ENGLISH_PASSAGES[q.passageId];
+    passageHTML = `
+      <div class="passage-card">
+      <button type="button" class="passage-header" onclick="togglePassageBox(this)">
+        <div>
+        <div class="passage-eyebrow">📖 READING PASSAGE • ${escapeHtml(psg.topic)}</div>
+        <div class="passage-title">${escapeHtml(psg.title)}</div>
+        </div>
+        <span class="passage-toggle-pill">▲ Tutup</span>
+      </button>
+      <div class="passage-body">
+        ${psg.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join("")}
+      </div>
+      </div>
+    `;
+    }
+    let contentHTML = "";
+    if (q.type === "single" || q.type === "multi") {
+    const selected = Array.isArray(ans) ? ans : [];
+    const hurufCls = q.type === "multi" ? "opsi-huruf kotak" : "opsi-huruf";
+    contentHTML = `<div class="opsi-list">` + q.options.map(opt => {
+      const isSel = selected.includes(opt.origKey);
+      const isRight = q.correct.includes(opt.origKey);
+      let rowCls = "opsi-row";
+      let statusHTML = "";
+      if (isLocked) rowCls += " locked";
+      if (showFeedback) {
+      if (isRight) {
+        rowCls += " correct";
+        statusHTML = `<span class="opsi-status" style="background:#365314; color:#ECFCCB;">✓ KUNCI</span>`;
+      } else if (isSel && !isRight) {
+        rowCls += " wrong";
+        statusHTML = `<span class="opsi-status" style="background:#9D174D; color:#FCE7F3;">✕ PILIHANMU</span>`;
+      }
+      } else if (isSel) {
+      rowCls += " selected";
+      }
+      const fn = isLocked
+      ? ""
+      : (q.type === "single"
+        ? `selectSingle(${q.id}, '${opt.origKey}')`
+        : `toggleMulti(${q.id}, '${opt.origKey}')`);
+      return `
+      <div class="${rowCls}" ${fn ? `onclick="${fn}"` : ""}>
+        <div class="${hurufCls}">${isSel && q.type === "multi" && !showFeedback ? "✓" : opt.displayKey}</div>
+        <div class="opsi-teks">${escapeHtml(opt.text)}</div>
+        ${statusHTML}
+      </div>
+      `;
+    }).join("") + `</div>`;
+    if (q.type === "multi" && appSettings.practiceMode && !submitted && !checkedMap[q.id] && selected.length > 0) {
+      contentHTML += `
+      <div style="margin-top:12px;">
+        <button class="y2k-btn y2k-btn-lime cbt-btn" style="width:100%;" onclick="confirmMultiPractice(${q.id})">
+        Periksa Jawaban PG Kompleks (${selected.length} dipilih) ✓
+        </button>
+      </div>
+      `;
+    }
+    } else if (q.type === "tf") {
+    const ansObj = (ans && !Array.isArray(ans)) ? ans : {};
+    contentHTML = `
+      <div class="bs-table-wrap">
+      <table class="bs-table">
+        <thead>
+        <tr>
+          <th>Pernyataan</th>
+          <th class="center">Benar</th>
+          <th class="center">Salah</th>
+        </tr>
+        </thead>
+        <tbody>
+        ${q.statements.map((st, sIdx) => {
+          const picked = ansObj[sIdx];
+          let kunciNote = "";
+          if (showFeedback) {
+          const ok = picked === st.answer;
+          kunciNote = `<span class="bs-kunci-info" style="color:${ok ? '#3F6212' : '#BE185D'};">
+            ${ok ? "✓ Tepat" : "✕ Kurang tepat"} (Kunci: ${st.answer ? "Benar" : "Salah"})
+          </span>`;
+          }
+          return `
+          <tr>
+            <td>${escapeHtml(st.text)}${kunciNote}</td>
+            <td class="center">
+            <span class="radio-dot ${picked === true ? "checked" : ""}" ${isLocked ? "" : `onclick="selectTF(${q.id}, ${sIdx}, true)"`}></span>
+            </td>
+            <td class="center">
+            <span class="radio-dot ${picked === false ? "checked" : ""}" ${isLocked ? "" : `onclick="selectTF(${q.id}, ${sIdx}, false)"`}></span>
+            </td>
+          </tr>
+          `;
+        }).join("")}
+        </tbody>
+      </table>
+      </div>
+    `;
+    }
+    let pembahasanHTML = "";
+    if (showFeedback) {
+    const sc = scoreQuestion(q);
+    const scText = sc === 1 ? "✓ BENAR (1.0)" : sc > 0 ? `◈ SEBAGIAN (${sc.toFixed(2)})` : "✕ SALAH (0)";
+    const scColor = sc === 1 ? "#3F6212" : sc > 0 ? "#B45309" : "#BE185D";
+    pembahasanHTML = `
+      <div class="pembahasan-box">
+      <div class="pembahasan-head">
+        <span>💡 Pembahasan Butir #${q.id}</span>
+        <span style="font-family:'JetBrains Mono',monospace; color:${scColor};">${scText}</span>
+      </div>
+      <p class="pembahasan-text">${escapeHtml(q.explanation)}</p>
+      </div>
+    `;
+    }
+    const controlsHTML = !submitted ? `
+    <div class="font-controls">
+      <button class="font-btn ${fontSize === 14 ? "active" : ""}" onclick="setFontSize(14)" title="Teks Kecil">A-</button>
+      <button class="font-btn ${fontSize === 16 ? "active" : ""}" onclick="setFontSize(16)" title="Teks Normal">A</button>
+      <button class="font-btn ${fontSize === 18 ? "active" : ""}" onclick="setFontSize(18)" title="Teks Besar">A+</button>
+    </div>
+    ` : "";
+    return `
+    <div class="y2k-window" style="margin-bottom:0;">
+      <div class="soal-toolbar">
+      <div class="soal-badges">
+        <span class="soal-no-badge">SOAL ${displayOrderNum}</span>
+        <span class="butir-badge">Butir #${q.id}</span>
+        <span class="jenis-badge">${jenisLabel}</span>
+      </div>
+      ${controlsHTML}
+      </div>
+      <div class="y2k-window-body">
+      <div class="soal-topic-tag">${escapeHtml(q.topic)}</div>
+      <p class="soal-hint">${hintLabel}</p>
+      <div class="${passageHTML ? "soal-split-grid" : ""}">
+        ${passageHTML ? `<div>${passageHTML}</div>` : ""}
+        <div>
+        <div class="soal-text">${escapeHtml(q.text)}</div>
+        ${q.svg ? `<div class="visual-box">${q.svg}<div class="visual-caption">${escapeHtml(q.svgCaption || "")}</div></div>` : ""}
+        ${contentHTML}
+        ${pembahasanHTML}
+        </div>
+      </div>
+      </div>
+    </div>
+    `;
+  }
+  function renderCurrentQuestion() {
+    const total = sessionQuestions.length;
+    const q = sessionQuestions[currentIdx];
+    const pct = Math.round(((currentIdx + 1) / total) * 100);
+    const showFeedback = (appSettings.practiceMode && !!checkedMap[q.id]) || submitted;
+    document.getElementById("examView").innerHTML = `
+    <div class="exam-desktop-grid">
+      <div>
+      <div class="exam-progress-strip">
+        <div class="progress-meta-row">
+        <span>SOAL ${currentIdx + 1} / ${total}</span>
+        <span>${appSettings.practiceMode ? "MODE LATIHAN" : "MODE UJIAN"} • ${pct}%</span>
+        </div>
+        <div class="y2k-progress-track">
+        <div class="y2k-progress-fill" style="width:${pct}%;"></div>
+        </div>
+      </div>
+      ${renderQuestionHTML(q, showFeedback, currentIdx + 1)}
+      <div class="inline-cbt-bar desktop-only">
+        <button class="y2k-btn y2k-btn-chrome cbt-btn" id="deskBtnPrev" onclick="prevQuestion()">‹ Sebelumnya</button>
+        <button class="y2k-btn y2k-btn-amber cbt-btn" id="deskBtnRagu" onclick="toggleRagu()">
+        <span id="deskRaguIcon">⚑</span> Ragu-ragu
+        </button>
+        <button class="y2k-btn y2k-btn-aqua cbt-btn" id="deskBtnNext" onclick="nextQuestion()">Berikutnya ›</button>
+      </div>
+      </div>
+      <aside class="desktop-only exam-sidebar-sticky">
+      <div class="y2k-window" style="margin-bottom:12px;">
+        <div class="y2k-titlebar">
+        <span class="titlebar-text">◈ PETA NAVIGASI SOAL</span>
+        <div class="win-dots">
+          <span class="win-dot">_</span>
+          <span class="win-dot">□</span>
+        </div>
+        </div>
+        <div class="y2k-window-body" style="padding:13px;">
+        <div class="sidebar-stats-strip">
+          <div class="sb-stat ans">
+          <div class="sb-stat-num" id="sbStatAns">0</div>
+          <div class="sb-stat-lbl">Dijawab</div>
+          </div>
+          <div class="sb-stat ragu">
+          <div class="sb-stat-num" id="sbStatRagu">0</div>
+          <div class="sb-stat-lbl">Ragu</div>
+          </div>
+          <div class="sb-stat">
+          <div class="sb-stat-num" id="sbStatUnans">${total}</div>
+          <div class="sb-stat-lbl">Belum</div>
+          </div>
+        </div>
+        <div class="legend-row" style="margin-bottom:10px; padding:6px 8px; font-size:10.5px;">
+          <div class="legend-item"><span class="legend-dot" style="background:#fff; width:11px; height:11px;"></span> Belum</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#BAE6FD; border-color:#0284C7; width:11px; height:11px;"></span> Dijawab</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#FDE68A; border-color:#F59E0B; width:11px; height:11px;"></span> Ragu</div>
+        </div>
+        <div class="matrix-grid" id="desktopMatrixGrid" style="margin-bottom:12px;"></div>
+        <button class="y2k-btn y2k-btn-lime cbt-btn" style="width:100%;" onclick="openConfirmModal()">
+          Selesai & Kumpulkan ✓
+        </button>
+        </div>
+      </div>
+      <div class="kbd-bar">
+        <span class="kbd-item"><span class="kbd-chip">A</span>–<span class="kbd-chip">E</span> Jawab</span>
+        <span class="kbd-item"><span class="kbd-chip">←</span><span class="kbd-chip">→</span> Nomor</span>
+        <span class="kbd-item"><span class="kbd-chip">R</span> Ragu</span>
+      </div>
+      </aside>
+    </div>
+    `;
+    updateHeaderAndBottom();
+  }
+  /* =========================================================
+     7. MODAL PETA SOAL, KONFIRMASI & GANTI MAPEL
+     ========================================================= */
+  function openNavModal() {
+    const answeredCount = sessionQuestions.filter(isAnswered).length;
+    document.getElementById("navModalTitle").textContent = `PETA SOAL (${answeredCount}/${sessionQuestions.length} TERJAWAB)`;
+    document.getElementById("matrixGrid").innerHTML = buildMatrixCellsHTML();
+    document.getElementById("navModal").classList.add("open");
+  }
+  function closeNavModal() {
+    document.getElementById("navModal").classList.remove("open");
+  }
+  function jumpToQuestion(idx) {
+    currentIdx = idx;
+    closeNavModal();
+    renderCurrentQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function openConfirmModal() {
+    const answered = sessionQuestions.filter(isAnswered).length;
+    const unanswered = sessionQuestions.length - answered;
+    const raguCount = Object.values(raguMap).filter(Boolean).length;
+    document.getElementById("confirmSummary").innerHTML = `
+    Status pengerjaan <strong>${escapeHtml(getActiveSubject().name)}</strong>:<br>
+    • <strong style="color:#0369A1;">${answered}</strong> dari ${sessionQuestions.length} soal sudah dijawab<br>
+    • <strong style="color:#BE185D;">${unanswered}</strong> soal belum dijawab<br>
+    • <strong style="color:#B45309;">${raguCount}</strong> soal ditandai ragu-ragu
+    `;
+    document.getElementById("confirmModal").classList.add("open");
+  }
+  function closeConfirmModal() {
+    document.getElementById("confirmModal").classList.remove("open");
+  }
+  function openSwitchModal() {
+    document.getElementById("switchModal").classList.add("open");
+  }
+  function closeSwitchModal() {
+    document.getElementById("switchModal").classList.remove("open");
+  }
+  /* =========================================================
+     8. PENILAIAN & LAYAR HASIL PEMBAHASAN LENGKAP
+     ========================================================= */
+  function scoreQuestion(q) {
+    const ans = userAnswers[q.id];
+    if (!ans) return 0;
+    if (q.type === "single") {
+    return (Array.isArray(ans) && ans[0] === q.correct[0]) ? 1 : 0;
+    }
+    if (q.type === "multi") {
+    if (!Array.isArray(ans) || ans.length === 0) return 0;
+    let tp = 0, fp = 0;
+    ans.forEach(k => q.correct.includes(k) ? tp++ : fp++);
+    return Math.max(0, Math.min(1, (tp - fp) / q.correct.length));
+    }
+    if (q.type === "tf") {
+    if (Array.isArray(ans)) return 0;
+    let ok = 0;
+    q.statements.forEach((st, idx) => { if (ans[idx] === st.answer) ok++; });
+    return ok / q.statements.length;
+    }
+    return 0;
+  }
+  function finishExam() {
+    submitted = true;
+    clearInterval(timerInterval);
+    document.getElementById("examView").classList.add("hidden");
+    document.getElementById("bottomBar").classList.add("hidden");
+    document.getElementById("navRightControls").classList.add("hidden");
+    renderResults();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function renderResults() {
+    const subj = getActiveSubject();
+    let total = 0;
+    let perfectCount = 0;
+    let blankCount = 0;
+    const topics = {};
+    sessionQuestions.forEach(q => {
+    if (!isAnswered(q)) blankCount++;
+    const sc = scoreQuestion(q);
+    if (sc === 1) perfectCount++;
+    total += sc;
+    const topicKey = subj.groupByParenthesis ? q.topic.split("(")[0].trim() : q.topic;
+    if (!topics[topicKey]) topics[topicKey] = { earned: 0, max: 0 };
+    topics[topicKey].earned += sc;
+    topics[topicKey].max += 1;
+    });
+    const wrongOrPartialCount = sessionQuestions.length - perfectCount - blankCount;
+    const score100 = Math.round((total / sessionQuestions.length) * 100);
+    completedScores[subj.id] = score100;
+    let status = "💪 Perlu Pemantapan Materi";
+    if (score100 >= 88) status = "🏆 Sangat Kompeten • Siap ASAS";
+    else if (score100 >= 75) status = "✨ Kompeten • Tuntas KKM";
+    else if (score100 >= 60) status = "📘 Cukup • Review Bagian Lemah";
+    const rekapHTML = Object.entries(topics).map(([name, st]) => {
+    const pct = Math.round((st.earned / st.max) * 100);
+    const grad = pct >= 75
+      ? "linear-gradient(90deg, #84CC16, #16A34A)"
+      : pct >= 50
+      ? "linear-gradient(90deg, #FACC15, #F59E0B)"
+      : "linear-gradient(90deg, #FF71CE, #DC2626)";
+    return `
+      <div class="rekap-row">
+      <div class="rekap-label">
+        <span>${escapeHtml(name)}</span>
+        <span style="font-family:'JetBrains Mono',monospace; color:var(--muted); white-space:nowrap;">${st.earned.toFixed(1)}/${st.max} (${pct}%)</span>
+      </div>
+      <div class="rekap-track">
+        <div class="rekap-fill" style="width:${pct}%; background:${grad};"></div>
+      </div>
+      </div>
+    `;
+    }).join("");
+    const filtered = sessionQuestions
+    .map((q, idx) => ({ q, orderNum: idx + 1 }))
+    .filter(item => {
+      const sc = scoreQuestion(item.q);
+      if (reviewFilter === "wrong") return sc < 1;
+      if (reviewFilter === "perfect") return sc === 1;
+      return true;
+    });
+    const reviewNeedCount = sessionQuestions.filter(q => scoreQuestion(q) < 1).length;
+    const resDiv = document.getElementById("resultView");
+    resDiv.classList.remove("hidden");
+    resDiv.innerHTML = `
+    <div class="result-top-grid">
+      <div class="y2k-window">
+      <div class="y2k-titlebar">
+        <span class="titlebar-text">★ REPORT_CARD // ${escapeHtml(subj.name.toUpperCase())}</span>
+        <div class="win-dots">
+        <span class="win-dot">_</span>
+        <span class="win-dot">□</span>
+        </div>
+      </div>
+      <div class="y2k-window-body">
+        <div class="result-hero" style="margin-bottom:0;">
+        <div style="font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:800; color:#0369A1; letter-spacing:0.5px;">
+          NILAI AKHIR SIMULASI (${appSettings.practiceMode ? "MODE LATIHAN" : "MODE UJIAN"})
+        </div>
+        <div><span class="nilai-lcd">${score100}</span></div>
+        <div><span class="predicate-pill">${status}</span></div>
+        <div class="stats-4-grid">
+          <div class="stat-box green">
+          <div class="stat-lbl">Benar</div>
+          <div class="stat-val">${perfectCount}</div>
+          </div>
+          <div class="stat-box pink">
+          <div class="stat-lbl">Salah/Sebagian</div>
+          <div class="stat-val">${wrongOrPartialCount}</div>
+          </div>
+          <div class="stat-box">
+          <div class="stat-lbl">Kosong</div>
+          <div class="stat-val">${blankCount}</div>
+          </div>
+          <div class="stat-box cyan">
+          <div class="stat-lbl">Waktu</div>
+          <div class="stat-val">${formatDurationHuman(elapsedSeconds)}</div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <button class="y2k-btn y2k-btn-lime cbt-btn" style="width:100%;" onclick="startSubject('${subj.id}')">
+          ↻ ULANGI UJIAN (ACAK SOAL & OPSI BARU)
+          </button>
+          <button class="y2k-btn y2k-btn-chrome cbt-btn" style="width:100%;" onclick="backToPortal()">
+          Pilih Mata Pelajaran Lain
+          </button>
+        </div>
+        </div>
+      </div>
+      </div>
+      <div class="y2k-window">
+      <div class="y2k-titlebar chrome">
+        <span class="titlebar-text">◈ CAPAIAN PER MATERI KISI-KISI</span>
+      </div>
+      <div class="y2k-window-body">
+        ${rekapHTML}
+      </div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <button class="y2k-btn ${reviewFilter === 'all' ? 'y2k-btn-aqua' : 'y2k-btn-chrome'} filter-btn" onclick="setReviewFilter('all')">
+      Semua Soal (${sessionQuestions.length})
+      </button>
+      <button class="y2k-btn ${reviewFilter === 'wrong' ? 'y2k-btn-pink' : 'y2k-btn-chrome'} filter-btn" onclick="setReviewFilter('wrong')">
+      Perlu Review (${reviewNeedCount})
+      </button>
+      <button class="y2k-btn ${reviewFilter === 'perfect' ? 'y2k-btn-lime' : 'y2k-btn-chrome'} filter-btn" onclick="setReviewFilter('perfect')">
+      Benar Sempurna (${perfectCount})
+      </button>
+    </div>
+    <div style="display:flex; flex-direction:column; gap:14px;">
+      ${filtered.map(item => `<div>${renderQuestionHTML(item.q, true, item.orderNum)}</div>`).join("")}
+    </div>
+    `;
+  }
+  function setReviewFilter(f) {
+    reviewFilter = f;
+    renderResults();
+  }
+  /* =========================================================
+     9. KEYBOARD SHORTCUTS (DESKTOP / LAPTOP PRODUCTIVITY)
+     ========================================================= */
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const tag = (e.target && e.target.tagName) ? e.target.tagName.toUpperCase() : "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "Escape") {
+    closeNavModal();
+    closeConfirmModal();
+    closeSwitchModal();
+    return;
+    }
+    if (document.querySelector(".modal-backdrop.open")) return;
+    if (!activeSubjectKey || submitted) return;
+    const q = sessionQuestions[currentIdx];
+    if (!q) return;
+    if (e.key === "ArrowLeft") {
+    e.preventDefault();
+    prevQuestion();
+    } else if (e.key === "ArrowRight") {
+    e.preventDefault();
+    nextQuestion();
+    } else if (e.key === "r" || e.key === "R") {
+    e.preventDefault();
+    toggleRagu();
+    } else if (e.key === "Enter") {
+    if (q.type === "multi" && appSettings.practiceMode && !checkedMap[q.id] && Array.isArray(userAnswers[q.id]) && userAnswers[q.id].length > 0) {
+      e.preventDefault();
+      confirmMultiPractice(q.id);
+    }
+    } else {
+    const upper = e.key.toUpperCase();
+    const numMap = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
+    const letter = numMap[upper] || (["A", "B", "C", "D", "E"].includes(upper) ? upper : null);
+    if (!letter) return;
+    if ((q.type === "single" || q.type === "multi") && Array.isArray(q.options)) {
+      const foundOpt = q.options.find(o => o.displayKey === letter);
+      if (foundOpt) {
+      e.preventDefault();
+      if (q.type === "single") selectSingle(q.id, foundOpt.origKey);
+      else toggleMulti(q.id, foundOpt.origKey);
+      }
+    } else if (q.type === "tf" && q.statements.length === 1) {
+      if (letter === "A") {
+      e.preventDefault();
+      selectTF(q.id, 0, true);
+      } else if (letter === "B") {
+      e.preventDefault();
+      selectTF(q.id, 0, false);
+      }
+    }
+    }
+  });
+  renderPortal();
+  </script>
+</body>
+</html>
