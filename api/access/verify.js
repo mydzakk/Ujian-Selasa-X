@@ -8,45 +8,25 @@ export default async function handler(req, res) {
 
   try {
     const raw = String(req.body?.code || "").trim();
-    const deviceId = String(req.body?.deviceId || "").trim();
 
     if (!/^\d{4}$/.test(raw)) {
       return sendJson(res, 400, { error: "Masukkan 4 digit kode akses." });
     }
 
-    if (deviceId.length < 8 || deviceId.length > 128) {
-      return sendJson(res, 400, { error: "Identitas perangkat tidak valid. Muat ulang halaman." });
-    }
-
     const { data: row, error } = await supabase
       .from("access_codes")
-      .select("id, label, status, device_id")
+      .select("id, label, status, expires_at")
       .eq("code_hash", hashCode(raw))
       .maybeSingle();
 
     if (error) throw error;
+
     if (!row || row.status !== "active") {
       return sendJson(res, 401, { error: "Kode salah atau sudah dinonaktifkan." });
     }
 
-    if (!row.device_id) {
-      const { data: claimed, error: claimError } = await supabase
-        .from("access_codes")
-        .update({
-          device_id: deviceId,
-          bound_at: new Date().toISOString()
-        })
-        .eq("id", row.id)
-        .is("device_id", null)
-        .select("id")
-        .maybeSingle();
-
-      if (claimError) throw claimError;
-      if (!claimed) {
-        return sendJson(res, 403, { error: "Kode ini sudah digunakan di perangkat lain." });
-      }
-    } else if (row.device_id !== deviceId) {
-      return sendJson(res, 403, { error: "Kode ini sudah terkunci di perangkat lain." });
+    if (row.expires_at && new Date(row.expires_at) < new Date()) {
+      return sendJson(res, 403, { error: "Masa aktif kode akses sudah habis." });
     }
 
     const token = await createStudentToken(row);
