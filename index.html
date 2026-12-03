@@ -5239,87 +5239,77 @@
 
   renderPortal();
 
-  /* =====================================================
-     STUDYPUL ACCESS VERIFICATION (4-DIGIT NUMERIC PIN)
-     API: POST /api/access/verify
-     ===================================================== */
-  (() => {
-    const form = document.getElementById('accessForm');
-    const input = document.getElementById('accessCode');
-    const button = document.getElementById('accessSubmit');
-    const message = document.getElementById('accessMessage');
-    const gate = document.getElementById('accessGate');
+/* =====================================================
+   STUDYPUL ACCESS VERIFICATION (4-DIGIT NUMERIC PIN)
+   API: POST /api/access/verify
+===================================================== */
+(() => {
+  const form = document.getElementById('accessForm');
+  const input = document.getElementById('accessCode');
+  const button = document.getElementById('accessSubmit');
+  const message = document.getElementById('accessMessage');
+  const gate = document.getElementById('accessGate');
 
-    if (!form || !input || !button || !message || !gate) return;
+  if (!form || !input || !button || !message || !gate) return;
 
-    function getDeviceId() {
-      const key = 'studypul_device_id';
-      let id = localStorage.getItem(key);
-      if (!id) {
-        id = (typeof crypto !== 'undefined' && crypto.randomUUID)
-          ? crypto.randomUUID()
-          : 'dev-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
-        localStorage.setItem(key, id);
-      }
-      return id;
+  // Simpan token di localStorage agar tetap login meski tab/browser ditutup
+  if (localStorage.getItem('studypul_session')) {
+    gate.remove();
+    document.body.classList.add('access-granted');
+    return;
+  }
+
+  input.addEventListener('input', () => {
+    input.value = input.value.replace(/\D/g, '').slice(0, 4);
+    if (message.textContent) {
+      message.textContent = '';
     }
+  });
 
-    if (sessionStorage.getItem('studypul_session')) {
-      gate.remove();
-      document.body.classList.add('access-granted');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const code = input.value.trim();
+    if (!/^\d{4}$/.test(code)) {
+      message.style.color = '#B91C1C';
+      message.textContent = 'Masukkan tepat 4 angka kode akses.';
+      input.focus();
       return;
     }
 
-    input.addEventListener('input', () => {
-      input.value = input.value.replace(/\D/g, '').slice(0, 4);
-      if (message.textContent) {
-        message.textContent = '';
+    button.disabled = true;
+    button.textContent = 'MEMERIKSA KODE...';
+    message.style.color = '#1D4ED8';
+    message.textContent = 'Menghubungkan ke server StudyPul...';
+
+    try {
+      const response = await fetch('/api/access/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ code })
+      });
+
+      const result = await response.json().catch(() => ({}));
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.error || 'Kode akses salah atau tidak aktif.');
       }
-    });
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const code = input.value.trim();
+      localStorage.setItem('studypul_session', result.token);
+      gate.remove();
+      document.body.classList.add('access-granted');
+    } catch (error) {
+      message.style.color = '#B91C1C';
+      message.textContent = error.message || 'Tidak dapat menghubungi server. Coba lagi.';
+      input.select();
+    } finally {
+      button.disabled = false;
+      button.textContent = 'ENTER TO ACCESS ➜';
+    }
+  });
 
-      if (!/^\d{4}$/.test(code)) {
-        message.style.color = '#B91C1C';
-        message.textContent = 'Masukkan tepat 4 angka kode akses.';
-        input.focus();
-        return;
-      }
-
-      button.disabled = true;
-      button.textContent = 'MEMERIKSA KODE...';
-      message.style.color = '#1D4ED8';
-      message.textContent = 'Menghubungkan ke server StudyPul...';
-
-      try {
-        const response = await fetch('/api/access/verify', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ code, deviceId: getDeviceId() })
-        });
-        const result = await response.json().catch(() => ({}));
-
-        if (!response.ok || !result.success) {
-          throw new Error(result.error || 'Kode akses salah atau tidak aktif.');
-        }
-
-        sessionStorage.setItem('studypul_session', result.token);
-        gate.remove();
-        document.body.classList.add('access-granted');
-      } catch (error) {
-        message.style.color = '#B91C1C';
-        message.textContent = error.message || 'Tidak dapat menghubungi server. Coba lagi.';
-        input.select();
-      } finally {
-        button.disabled = false;
-        button.textContent = 'ENTER TO ACCESS ➜';
-      }
-    });
-
-    setTimeout(() => input.focus(), 100);
-  })();
-  </script>
+  setTimeout(() => input.focus(), 100);
+})();
+</script>
 </body>
 </html>
