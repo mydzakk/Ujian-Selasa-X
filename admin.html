@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>StudyPul Admin Console // SMAN 80 Jakarta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+  /* =========================================================
+     1. DESIGN TOKENS & RESET (IDENTIK DENGAN INDEX.HTML)
+     ========================================================= */
+  :root {
+    --y2k-sky: #DBEAFE;
+    --y2k-lilac: #EDE9FE;
+    --y2k-pink-soft: #FCE7F3;
+    --y2k-blue: #0066FF;
+    --y2k-blue-deep: #003399;
+    --y2k-win-border: #16327A;
+    --y2k-aqua: #00C2FF;
+    --y2k-magenta: #FF2A85;
+    --y2k-lime: #84CC16;
+    --y2k-amber: #F59E0B;
+
+    --ink: #0F172A;
+    --muted: #475569;
+    --surface: rgba(255, 255, 255, 0.97);
+    --border-soft: #CBD5E1;
+    --border-blue: #93C5FD;
+    --border-strong: #60A5FA;
+
+    --nav-h: 58px;
+    --taskbar-h: 30px;
+    --container-lg: 1120px;
+    --radius-win: 8px;
+    --radius-card: 10px;
+    --radius-btn: 7px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    background: #6DB8FF;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
+    line-height: 1.55;
+    overflow-x: clip;
+  }
+
+  /* Scenic Y2K Sky & School Background */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-color: #0F172A;
+    background-image: url("https://i.ibb.co.com/RTtGXZrr/a01f04c8828739ac4144b7c64d9461ab.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    transform: translateZ(0);
+  }
+
+  /* Classic Windows Start Taskbar at Bottom */
+  body::after {
+    content: "⊞ Start   │   🖥 StudyPul Admin Console — SMAN 80 Jakarta";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--taskbar-h);
+    background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 60%, #94A3B8 100%);
+    border-top: 2px solid #FFFFFF;
+    box-shadow: 0 -2px 0 #334155;
+    z-index: 25;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.2px;
+  }
+
+  .app-layer {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* =========================================================
+     2. CLASSIC WINDOWS EXPLORER TOP BAR
+     ========================================================= */
+  .y2k-explorer-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    min-height: var(--nav-h);
+    background: linear-gradient(180deg, #245EDC 0%, #1644B2 54%, #E2E8F0 54%, #CBD5E1 100%);
+    border-bottom: 2px solid #0A246A;
+    box-shadow: 0 2px 8px rgba(10, 36, 106, 0.22);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .explorer-top-strip {
+    height: 31px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    max-width: var(--container-lg);
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .explorer-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(0, 15, 60, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .explorer-win-glyph {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #0F172A;
+    background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+    border: 1.5px solid #1E293B;
+    border-radius: 3px;
+    padding: 1px 6px;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+
+  .explorer-menu-strip {
+    height: 25px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: var(--container-lg);
+    width: 100%;
+    margin: 0 auto;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #0F172A;
+  }
+
+  .explorer-menus {
+    display: flex;
+    gap: 16px;
+  }
+
+  .explorer-status-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #1E3A8A;
+  }
+
+  /* =========================================================
+     3. RETRO Y2K BEVELED BUTTONS & LCD
+     ========================================================= */
+  .y2k-btn {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-btn);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.1s ease, filter 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    line-height: 1.2;
+    padding: 9px 14px;
+    font-size: 12.5px;
+  }
+
+  .y2k-btn > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .y2k-btn::after {
+    content: "";
+    position: absolute;
+    top: 1px;
+    left: 3%;
+    right: 3%;
+    height: 42%;
+    border-radius: 6px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0.05) 100%);
+    opacity: 0.75;
+    pointer-events: none;
+  }
+
+  .y2k-btn:hover:not(:disabled) {
+    filter: brightness(1.05);
+    transform: translateY(-1px);
+  }
+
+  .y2k-btn:active:not(:disabled) {
+    transform: translateY(1.5px);
+    filter: brightness(0.96);
+  }
+
+  .y2k-btn:disabled {
+    opacity: 0.5;
+    cursor: wait;
+    transform: none;
+  }
+
+  .y2k-btn-chrome {
+    background: linear-gradient(180deg, #FFFFFF 0%, #EEF2F6 55%, #D8E0EA 100%);
+    border: 1.5px solid #475569;
+    color: var(--ink);
+    box-shadow: 0 2px 0 #334155, inset 0 1px 0 #FFFFFF;
+  }
+
+  .y2k-btn-aqua {
+    background: linear-gradient(180deg, #3B82F6 0%, #1D4ED8 55%, #1E3A8A 100%);
+    border: 1.5px solid #172554;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(0, 15, 60, 0.6);
+    box-shadow: 0 2px 0 #172554, inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .y2k-btn-lime {
+    background: linear-gradient(180deg, #84CC16 0%, #4D7C0F 55%, #365314 100%);
+    border: 1.5px solid #1A2E05;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(15, 35, 0, 0.6);
+    box-shadow: 0 2px 0 #1A2E05, inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .y2k-btn-pink {
+    background: linear-gradient(180deg, #FF71CE 0%, #E11D48 55%, #9F1239 100%);
+    border: 1.5px solid #881337;
+    color: #FFFFFF;
+    text-shadow: 0 1px 1px rgba(80, 0, 30, 0.55);
+    box-shadow: 0 2px 0 #881337, inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  }
+
+  .y2k-btn-amber {
+    background: linear-gradient(180deg, #FDE047 0%, #F59E0B 55%, #D97706 100%);
+    border: 1.5px solid #78350F;
+    color: #1E1B00;
+    box-shadow: 0 2px 0 #78350F, inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .y2k-lcd {
+    background: linear-gradient(180deg, #060B19 0%, #0F172A 100%);
+    border: 1.5px solid var(--border-strong);
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.45);
+    color: #38BDF8;
+    text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .y2k-lcd.green {
+    color: #A3E635;
+    border-color: #84CC16;
+    text-shadow: 0 0 8px rgba(163, 230, 53, 0.65);
+  }
+
+  .y2k-lcd.pink {
+    color: #FF71CE;
+    border-color: #F43F5E;
+    text-shadow: 0 0 8px rgba(255, 113, 206, 0.65);
+  }
+
+  /* =========================================================
+     4. MAIN CONTAINER & OS WINDOWS
+     ========================================================= */
+  .main-wrap {
+    width: 100%;
+    max-width: var(--container-lg);
+    margin: 0 auto;
+    padding: 20px 14px calc(56px + env(safe-area-inset-bottom, 0px));
+    flex: 1;
+  }
+
+  .login-wrap {
+    max-width: 450px;
+    margin: 4vh auto 0;
+  }
+
+  .y2k-window {
+    background: var(--surface);
+    border: 2px solid var(--y2k-win-border);
+    border-radius: var(--radius-win);
+    box-shadow:
+      4px 4px 0 rgba(15, 42, 110, 0.22),
+      inset 0 1px 0 #FFFFFF;
+    overflow: clip;
+    margin-bottom: 16px;
+    animation: y2kPop 0.2s ease-out;
+  }
+
+  @keyframes y2kPop {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .y2k-titlebar {
+    background: linear-gradient(180deg, #2B6CE6 0%, #1545B8 100%);
+    color: #FFFFFF;
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.35;
+    border-bottom: 2px solid var(--y2k-win-border);
+    text-shadow: 0 1px 1px rgba(0, 15, 60, 0.55);
+  }
+
+  .titlebar-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .win-dots {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+
+  .win-dot {
+    width: 17px;
+    height: 16px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #CBD5E1 100%);
+    border: 1.5px solid #1E293B;
+    color: var(--ink);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+  }
+
+  .win-dot.close {
+    background: linear-gradient(180deg, #FDA4AF 0%, #E11D48 100%);
+    color: #FFFFFF;
+    border-color: #4C0519;
+  }
+
+  .y2k-window-body {
+    padding: 18px 16px;
+  }
+
+  /* =========================================================
+     5. ADMIN HEADER, STATS & FORMS
+     ========================================================= */
+  .admin-hero {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1.5px dashed var(--border-soft);
+  }
+
+  .brand-cluster {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, #EFF6FF 0%, #DBEAFE 100%);
+    border: 2px solid var(--y2k-win-border);
+    box-shadow: 3px 3px 0 rgba(15, 42, 110, 0.2);
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+    flex-shrink: 0;
+  }
+
+  .y2k-eyebrow {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 800;
+    color: #1D4ED8;
+    background: #DBEAFE;
+    border: 1px solid #93C5FD;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 4px;
+  }
+
+  .admin-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(20px, 4vw, 26px);
+    font-weight: 700;
+    color: var(--ink);
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .admin-sub {
+    margin: 3px 0 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* 3-Column Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: #F8FAFC;
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    padding: 11px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .stat-lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #334155;
+    letter-spacing: 0.3px;
+  }
+
+  .stat-lcd {
+    font-size: 22px;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 6px 10px;
+  }
+
+  /* Inputs & Form Layout */
+  .field {
+    margin-bottom: 13px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1E3A8A;
+    margin-bottom: 5px;
+  }
+
+  .y2k-input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #64748B;
+    border-radius: var(--radius-btn);
+    background: #FFFFFF;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ink);
+    box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.08);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .y2k-input:focus {
+    outline: none;
+    border-color: var(--y2k-blue);
+    box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.18);
+  }
+
+  .create-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: end;
+  }
+
+  .create-grid .field {
+    margin-bottom: 0;
+  }
+
+  .hint {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+
+  /* Notices & Generated 4-Digit Code */
+  .notice {
+    display: none;
+    margin-top: 12px;
+    padding: 11px 13px;
+    border: 1.5px solid #60A5FA;
+    border-left: 5px solid #1D4ED8;
+    border-radius: 7px;
+    background: #EFF6FF;
+    font-size: 13px;
+    font-weight: 700;
+    color: #1E3A8A;
+    overflow-wrap: anywhere;
+  }
+
+  .notice.show {
+    display: block;
+  }
+
+  .notice.success {
+    border-color: #84CC16;
+    border-left-color: #4D7C0F;
+    background: #ECFCCB;
+    color: #365314;
+  }
+
+  .notice.error {
+    border-color: #F43F5E;
+    border-left-color: #BE123C;
+    background: #FCE7F3;
+    color: #9F1239;
+  }
+
+  .generated {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #FFFFFF;
+    border: 1.5px solid #84CC16;
+    border-radius: 8px;
+  }
+
+  .generated code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 6px;
+    padding: 6px 14px 6px 20px;
+    border-radius: 6px;
+    background: linear-gradient(180deg, #060B19 0%, #0F172A 100%);
+    border: 1.5px solid #4D7C0F;
+    color: #A3E635;
+    text-shadow: 0 0 8px rgba(163, 230, 53, 0.65);
+  }
+
+  /* =========================================================
+     6. TABLE & TOOLBAR
+     ========================================================= */
+  .toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+
+  .list-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    color: #1E3A8A;
+    background: #EFF6FF;
+    border: 1px solid #93C5FD;
+    padding: 4px 10px;
+    border-radius: 6px;
+  }
+
+  .search-input {
+    max-width: 280px;
+    width: 100%;
+    padding: 8px 11px;
+  }
+
+  .table-wrap {
+    border: 1.5px solid #94A3B8;
+    border-radius: 8px;
+    overflow-x: auto;
+    background: #FFFFFF;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 540px;
+  }
+
+  th {
+    background: linear-gradient(180deg, #F1F5F9 0%, #E2E8F0 100%);
+    color: #0F172A;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    padding: 10px 12px;
+    border-bottom: 1.5px solid #94A3B8;
+    text-align: left;
+  }
+
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #E2E8F0;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    vertical-align: middle;
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  tbody tr:hover td {
+    background: #F0F7FF;
+  }
+
+  .status-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 5px;
+    border: 1px solid;
+  }
+
+  .status-pill.active {
+    background: #ECFCCB;
+    border-color: #84CC16;
+    color: #365314;
+  }
+
+  .status-pill.revoked {
+    background: #FCE7F3;
+    border-color: #F43F5E;
+    color: #9F1239;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 6px;
+  }
+
+  .row-actions .y2k-btn {
+    padding: 5px 10px;
+    font-size: 11.5px;
+  }
+
+  .empty {
+    text-align: center;
+    padding: 26px 12px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .portal-footer-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: fit-content;
+    margin: 18px auto 0;
+    padding: 6px 18px;
+    background: #FFFFFF;
+    border: 2px solid #0A246A;
+    border-radius: 999px;
+    box-shadow: 3px 3px 0 #0A246A;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: 0.4px;
+  }
+
+  @media (max-width: 640px) {
+    .main-wrap {
+      padding: 14px 10px 54px;
+    }
+    .stats-grid {
+      gap: 7px;
+    }
+    .stat-card {
+      padding: 9px 9px;
+    }
+    .stat-lbl {
+      font-size: 9.5px;
+    }
+    .stat-lcd {
+      font-size: 18px;
+    }
+    .create-grid {
+      grid-template-columns: 1fr;
+    }
+    .create-grid .y2k-btn {
+      width: 100%;
+    }
+  }
+  </style>
+</head>
+<body>
+  <div class="app-layer">
+    <!-- Classic Windows Explorer Top Bar -->
+    <header class="y2k-explorer-bar">
+      <div class="explorer-top-strip">
+        <span class="explorer-title">🪟  StudyPul Admin Console - SMAN 80 Jakarta</span>
+        <span class="explorer-win-glyph">_   □   ✕</span>
+      </div>
+      <div class="explorer-menu-strip">
+        <div class="explorer-menus">
+          <span>File</span>
+          <span>Manage Codes</span>
+          <span>Reports</span>
+          <span>Help</span>
+        </div>
+        <span class="explorer-status-tag">PIN 4-DIGIT MODE</span>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <!-- Screen 1: Admin Login -->
+      <section id="loginScreen" class="y2k-window login-wrap">
+        <div class="y2k-titlebar">
+          <span class="titlebar-text">🔷 StudyPul.exe — Admin Login</span>
+          <div class="win-dots">
+            <span class="win-dot">_</span>
+            <span class="win-dot">□</span>
+            <span class="win-dot close">✕</span>
+          </div>
+        </div>
+        <div class="y2k-window-body">
+          <div class="brand-cluster" style="margin-bottom:14px;">
+            <div class="brand-badge-icon">🖥️</div>
+            <div>
+              <span class="y2k-eyebrow">STUDYPUL / CONTROL PANEL</span>
+              <h1 class="admin-title">Admin Access</h1>
+            </div>
+          </div>
+          <p class="admin-sub" style="margin-bottom:16px;">Masuk menggunakan akun admin yang sudah didaftarkan di Supabase.</p>
+
+          <form id="loginForm">
+            <div class="field">
+              <label for="projectUrl">Supabase Project URL</label>
+              <input class="y2k-input" id="projectUrl" type="url" placeholder="https://xxxxx.supabase.co" required />
+            </div>
+            <div class="field">
+              <label for="anonKey">Supabase Anon / Publishable Key</label>
+              <input class="y2k-input" id="anonKey" type="password" placeholder="Masukkan public anon key" required />
+            </div>
+            <div class="field">
+              <label for="email">Email Admin</label>
+              <input class="y2k-input" id="email" type="email" autocomplete="username" placeholder="admin@email.com" required />
+            </div>
+            <div class="field">
+              <label for="password">Password</label>
+              <input class="y2k-input" id="password" type="password" autocomplete="current-password" placeholder="Password admin" required />
+            </div>
+            <button class="y2k-btn y2k-btn-aqua" id="loginBtn" type="submit" style="width:100%; min-height:44px; font-size:13.5px;">
+              <span>LOGIN TO DASHBOARD ▶</span>
+            </button>
+          </form>
+
+          <div id="loginMessage" class="notice"></div>
+          <div class="hint">Public anon key boleh digunakan di browser. Jangan pernah memasukkan Service Role Key di halaman ini.</div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Admin Dashboard -->
+      <section id="dashboard" class="hidden">
+        <!-- Header & Stats Window -->
+        <div class="y2k-window">
+          <div class="y2k-titlebar">
+            <span class="titlebar-text">🖥️ StudyPul — Admin Control Panel</span>
+            <div class="win-dots">
+              <span class="win-dot">_</span>
+              <span class="win-dot">□</span>
+              <span class="win-dot close">✕</span>
+            </div>
+          </div>
+          <div class="y2k-window-body">
+            <div class="admin-hero">
+              <div class="brand-cluster">
+                <div class="brand-badge-icon">💿</div>
+                <div>
+                  <span class="y2k-eyebrow">SMAN 80 JAKARTA • ADMINISTRATOR</span>
+                  <h1 class="admin-title">Access Dashboard</h1>
+                  <p class="admin-sub">Kelola kode akses 4 angka siswa StudyPul.</p>
+                </div>
+              </div>
+              <button id="logoutBtn" class="y2k-btn y2k-btn-pink" type="button">
+                <span>LOG OUT ↗</span>
+              </button>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <span class="stat-lbl">TOTAL KODE</span>
+                <div class="y2k-lcd stat-lcd" id="totalCount">—</div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-lbl">KODE AKTIF</span>
+                <div class="y2k-lcd green stat-lcd" id="activeCount">—</div>
+              </div>
+              <div class="stat-card">
+                <span class="stat-lbl">NONAKTIF</span>
+                <div class="y2k-lcd pink stat-lcd" id="revokedCount">—</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Generate Access Code Window -->
+        <div class="y2k-window">
+          <div class="y2k-titlebar">
+            <span class="titlebar-text">✦ GENERATE ACCESS CODE (4 ANGKA)</span>
+            <div class="win-dots">
+              <span class="win-dot">_</span>
+            </div>
+          </div>
+          <div class="y2k-window-body">
+            <form id="createForm" class="create-grid">
+              <div class="field">
+                <label for="studentLabel">Nama Siswa / Label Kode</label>
+                <input class="y2k-input" id="studentLabel" maxlength="100" placeholder="Contoh: Muhammad Dzakwan — X-A" required />
+              </div>
+              <button id="createBtn" class="y2k-btn y2k-btn-aqua" type="submit" style="min-height:42px;">
+                <span>＋ BUAT KODE</span>
+              </button>
+            </form>
+            <div class="hint">Sistem akan membuat <strong>4 angka</strong> PIN acak yang berlaku tanpa batas waktu dan dapat digunakan berulang kali. Kode asli hanya ditampilkan sekali setelah dibuat.</div>
+            <div id="createdNotice" class="notice"></div>
+          </div>
+        </div>
+
+        <!-- Daftar Kode Akses Window -->
+        <div class="y2k-window">
+          <div class="y2k-titlebar">
+            <span class="titlebar-text">◈ DAFTAR KODE AKSES SISWA</span>
+            <button id="refreshBtn" class="y2k-btn y2k-btn-amber" type="button" style="padding:4px 10px; font-size:11px;">
+              <span>↻ REFRESH</span>
+            </button>
+          </div>
+          <div class="y2k-window-body">
+            <div class="toolbar">
+              <span class="list-badge" id="listInfo">Memuat daftar kode...</span>
+              <input id="searchInput" class="y2k-input search-input" type="search" placeholder="Cari nama siswa..." />
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Nama / Label</th>
+                    <th>Status</th>
+                    <th>Dibuat</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="codesBody">
+                  <tr><td colspan="4" class="empty">Memuat data...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div id="globalMessage" class="notice"></div>
+        <div class="portal-footer-pill">⭐ SMAN 80 JAKARTA • ADMIN CONSOLE ⭐</div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+  (() => {
+    let supabaseClient = null;
+    let currentSession = null;
+    let allCodes = [];
+    const $ = (id) => document.getElementById(id);
+    const showNotice = (el, text, type = '') => {
+      el.className = 'notice show ' + type;
+      el.textContent = text;
+    };
+    const hideNotice = (el) => {
+      el.className = 'notice';
+      el.textContent = '';
+    };
+    const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideNotice($('loginMessage'));
+      if (!window.supabase?.createClient) {
+        return showNotice($('loginMessage'), 'Library Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang.', 'error');
+      }
+      const url = $('projectUrl').value.trim().replace(/\/$/, '');
+      const key = $('anonKey').value.trim();
+      const email = $('email').value.trim();
+      const password = $('password').value;
+      $('loginBtn').disabled = true;
+      $('loginBtn').innerHTML = '<span>CHECKING...</span>';
+      try {
+        supabaseClient = window.supabase.createClient(url, key);
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        currentSession = data.session;
+        await loadCodes();
+        $('loginScreen').classList.add('hidden');
+        $('dashboard').classList.remove('hidden');
+      } catch (err) {
+        showNotice($('loginMessage'), err.message || 'Login gagal. Periksa konfigurasi dan akun admin.', 'error');
+        if (supabaseClient) await supabaseClient.auth.signOut();
+        supabaseClient = null;
+        currentSession = null;
+      } finally {
+        $('loginBtn').disabled = false;
+        $('loginBtn').innerHTML = '<span>LOGIN TO DASHBOARD ▶</span>';
+      }
+    });
+
+    async function api(path, options = {}) {
+      const { data: sessionData } = await supabaseClient.auth.getSession();
+      currentSession = sessionData.session;
+      if (!currentSession?.access_token) throw new Error('Sesi berakhir. Silakan login kembali.');
+      const response = await fetch(path, {
+        ...options,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ' + currentSession.access_token,
+          ...(options.headers || {})
+        }
+      });
+      const body = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(body.error || 'Permintaan gagal.');
+      return body;
+    }
+
+    async function loadCodes() {
+      $('codesBody').innerHTML = '<tr><td colspan="4" class="empty">Memuat data...</td></tr>';
+      const result = await api('/api/admin/codes');
+      allCodes = result.codes || [];
+      $('totalCount').textContent = allCodes.length;
+      $('activeCount').textContent = allCodes.filter(x => x.status === 'active').length;
+      $('revokedCount').textContent = allCodes.filter(x => x.status === 'revoked').length;
+      $('listInfo').textContent = allCodes.length + ' kode terdaftar';
+      renderCodes();
+    }
+
+    function renderCodes() {
+      const query = $('searchInput').value.trim().toLowerCase();
+      const rows = allCodes.filter(x => (x.label || '').toLowerCase().includes(query));
+      if (!rows.length) {
+        $('codesBody').innerHTML = '<tr><td colspan="4" class="empty">Tidak ada kode yang cocok.</td></tr>';
+        return;
+      }
+      $('codesBody').innerHTML = rows.map(x => {
+        const date = x.created_at
+          ? new Date(x.created_at).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' })
+          : '—';
+        const active = x.status === 'active';
+        return `<tr>
+          <td>${escapeHtml(x.label)}</td>
+          <td><span class="status-pill ${active ? 'active' : 'revoked'}">${active ? 'AKTIF' : 'NONAKTIF'}</span></td>
+          <td>${date}</td>
+          <td>
+            <div class="row-actions">
+              <button class="y2k-btn ${active ? 'y2k-btn-pink' : 'y2k-btn-lime'}" data-id="${escapeHtml(x.id)}" data-status="${active ? 'revoked' : 'active'}">
+                <span>${active ? 'Nonaktifkan' : 'Aktifkan'}</span>
+              </button>
+            </div>
+          </td>
+        </tr>`;
+      }).join('');
+      $('codesBody').querySelectorAll('button[data-id]').forEach(btn =>
+        btn.addEventListener('click', () => changeStatus(btn.dataset.id, btn.dataset.status, btn))
+      );
+    }
+
+    async function changeStatus(id, status, button) {
+      const action = status === 'revoked' ? 'menonaktifkan' : 'mengaktifkan';
+      if (!confirm(`Yakin ingin ${action} kode ini?`)) return;
+      button.disabled = true;
+      try {
+        await api('/api/admin/codes', { method: 'PATCH', body: JSON.stringify({ id, status }) });
+        await loadCodes();
+        showNotice($('globalMessage'), 'Status kode berhasil diperbarui.', 'success');
+      } catch (err) {
+        showNotice($('globalMessage'), err.message, 'error');
+        button.disabled = false;
+      }
+    }
+
+    $('createForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideNotice($('createdNotice'));
+      const label = $('studentLabel').value.trim();
+      if (!label) return;
+      $('createBtn').disabled = true;
+      $('createBtn').innerHTML = '<span>MEMBUAT...</span>';
+      try {
+        const result = await api('/api/admin/codes', { method: 'POST', body: JSON.stringify({ label }) });
+        const code = result.code;
+        $('createdNotice').className = 'notice show success';
+        $('createdNotice').innerHTML = `
+          <strong>Kode akses 4 angka berhasil dibuat. Simpan dan bagikan sekarang:</strong>
+          <div class="generated">
+            <code id="newCodeText">${escapeHtml(code)}</code>
+            <button id="copyCodeBtn" class="y2k-btn y2k-btn-lime" type="button"><span>▣ SALIN KODE</span></button>
+          </div>
+          <div class="hint">Kode asli tidak disimpan dalam bentuk teks biasa dan tidak dapat ditampilkan kembali. Jika hilang, buat kode baru.</div>
+        `;
+        $('copyCodeBtn').addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(code);
+            $('copyCodeBtn').innerHTML = '<span>TERSALIN ✓</span>';
+          } catch {
+            $('copyCodeBtn').innerHTML = '<span>SALIN MANUAL</span>';
+          }
+        });
+        $('studentLabel').value = '';
+        await loadCodes();
+      } catch (err) {
+        showNotice($('createdNotice'), err.message, 'error');
+      } finally {
+        $('createBtn').disabled = false;
+        $('createBtn').innerHTML = '<span>＋ BUAT KODE</span>';
+      }
+    });
+
+    $('refreshBtn').addEventListener('click', async () => {
+      $('refreshBtn').disabled = true;
+      try {
+        await loadCodes();
+        hideNotice($('globalMessage'));
+      } catch (err) {
+        showNotice($('globalMessage'), err.message, 'error');
+      } finally {
+        $('refreshBtn').disabled = false;
+      }
+    });
+
+    $('searchInput').addEventListener('input', renderCodes);
+
+    $('logoutBtn').addEventListener('click', async () => {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      supabaseClient = null;
+      currentSession = null;
+      allCodes = [];
+      $('dashboard').classList.add('hidden');
+      $('loginScreen').classList.remove('hidden');
+      $('password').value = '';
+      hideNotice($('loginMessage'));
+    });
+  })();
+  </script>
+</body>
+</html>
